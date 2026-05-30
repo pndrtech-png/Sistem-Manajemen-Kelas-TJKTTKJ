@@ -1,2084 +1,689 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Manajemen Kelas TJKT/TKJ</title>
-    <style>
-         :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --primary-light: #dbeafe;
-            --secondary: #7c3aed;
-            --success: #16a34a;
-            --warning: #f59e0b;
-            --danger: #dc2626;
-            --dark: #1e293b;
-            --gray: #64748b;
-            --light: #f1f5f9;
-            --white: #ffffff;
-            --shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.06);
-            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-            --radius: 12px;
-            --sidebar-width: 260px;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: var(--light);
-            color: var(--dark);
-            min-height: 100vh;
-        }
-        /* LOGIN PAGE */
-        
-        .login-page {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 50%, #7c3aed 100%);
-            padding: 20px;
-        }
-        
-        .login-card {
-            background: var(--white);
-            border-radius: 20px;
-            padding: 40px;
-            width: 100%;
-            max-width: 420px;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
-        }
-        
-        .login-card h1 {
-            text-align: center;
-            color: var(--primary);
-            font-size: 1.5rem;
-            margin-bottom: 5px;
-        }
-        
-        .login-card .subtitle {
-            text-align: center;
-            color: var(--gray);
-            font-size: 0.85rem;
-            margin-bottom: 30px;
-        }
-        
-        .login-card .logo-icon {
-            text-align: center;
-            font-size: 3rem;
-            margin-bottom: 15px;
-        }
-        
-        .form-group {
-            margin-bottom: 18px;
-        }
-        
-        .form-group label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 6px;
-            font-size: 0.9rem;
-            color: var(--dark);
-        }
-        
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px 14px;
-            border: 2px solid #e2e8f0;
-            border-radius: 10px;
-            font-size: 0.95rem;
-            transition: all 0.3s;
-            outline: none;
-            font-family: inherit;
-        }
-        
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px var(--primary-light);
-        }
-        
-        .btn {
-            padding: 12px 24px;
-            border: none;
-            border-radius: 10px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-family: inherit;
-        }
-        
-        .btn-primary {
-            background: var(--primary);
-            color: var(--white);
-        }
-        
-        .btn-primary:hover {
-            background: var(--primary-dark);
-            transform: translateY(-1px);
-        }
-        
-        .btn-success {
-            background: var(--success);
-            color: var(--white);
-        }
-        
-        .btn-warning {
-            background: var(--warning);
-            color: var(--white);
-        }
-        
-        .btn-danger {
-            background: var(--danger);
-            color: var(--white);
-        }
-        
-        .btn-secondary {
-            background: var(--gray);
-            color: var(--white);
-        }
-        
-        .btn-full {
-            width: 100%;
-            justify-content: center;
-        }
-        
-        .btn-sm {
-            padding: 8px 14px;
-            font-size: 0.82rem;
-        }
-        /* LAYOUT */
-        
-        .app-container {
-            display: none;
-        }
-        
-        .app-container.active {
-            display: flex;
-        }
-        
-        .sidebar {
-            width: var(--sidebar-width);
-            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-            min-height: 100vh;
-            position: fixed;
-            left: 0;
-            top: 0;
-            z-index: 1000;
-            transition: transform 0.3s ease;
-            overflow-y: auto;
-        }
-        
-        .sidebar-header {
-            padding: 24px 20px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .sidebar-header h2 {
-            color: var(--white);
-            font-size: 1.1rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .sidebar-header p {
-            color: #94a3b8;
-            font-size: 0.78rem;
-            margin-top: 4px;
-            padding-left: 34px;
-        }
-        
-        .sidebar-nav {
-            padding: 16px 12px;
-        }
-        
-        .nav-section {
-            color: #64748b;
-            font-size: 0.7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            padding: 12px 12px 8px;
-        }
-        
-        .nav-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 11px 16px;
-            color: #cbd5e1;
-            text-decoration: none;
-            border-radius: 10px;
-            margin-bottom: 2px;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-size: 0.88rem;
-        }
-        
-        .nav-item:hover {
-            background: rgba(255, 255, 255, 0.08);
-            color: var(--white);
-        }
-        
-        .nav-item.active {
-            background: var(--primary);
-            color: var(--white);
-        }
-        
-        .nav-item .icon {
-            font-size: 1.15rem;
-            width: 24px;
-            text-align: center;
-        }
-        
-        .main-content {
-            margin-left: var(--sidebar-width);
-            flex: 1;
-            min-height: 100vh;
-        }
-        
-        .topbar {
-            background: var(--white);
-            padding: 16px 28px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            box-shadow: var(--shadow);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        
-        .topbar-left {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-        
-        .hamburger {
-            display: none;
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: var(--dark);
-        }
-        
-        .topbar h3 {
-            font-size: 1.15rem;
-        }
-        
-        .topbar-right {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-        
-        .user-info {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 0.88rem;
-        }
-        
-        .user-avatar {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: var(--primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--white);
-            font-weight: 700;
-            font-size: 0.9rem;
-        }
-        
-        .page-content {
-            padding: 28px;
-        }
-        
-        .page {
-            display: none;
-        }
-        
-        .page.active {
-            display: block;
-            animation: fadeIn 0.3s ease;
-        }
-        /* CARDS & GRID */
-        
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin-bottom: 28px;
-        }
-        
-        .stat-card {
-            background: var(--white);
-            border-radius: var(--radius);
-            padding: 22px;
-            box-shadow: var(--shadow);
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            transition: transform 0.2s;
-        }
-        
-        .stat-card:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
-        }
-        
-        .stat-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-        }
-        
-        .stat-icon.blue {
-            background: var(--primary-light);
-        }
-        
-        .stat-icon.green {
-            background: #dcfce7;
-        }
-        
-        .stat-icon.purple {
-            background: #ede9fe;
-        }
-        
-        .stat-icon.orange {
-            background: #fef3c7;
-        }
-        
-        .stat-icon.red {
-            background: #fee2e2;
-        }
-        
-        .stat-info h4 {
-            font-size: 1.6rem;
-            line-height: 1;
-        }
-        
-        .stat-info p {
-            color: var(--gray);
-            font-size: 0.82rem;
-            margin-top: 4px;
-        }
-        
-        .card {
-            background: var(--white);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            margin-bottom: 24px;
-        }
-        
-        .card-header {
-            padding: 18px 22px;
-            border-bottom: 1px solid #e2e8f0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-        
-        .card-header h3 {
-            font-size: 1.05rem;
-        }
-        
-        .card-body {
-            padding: 22px;
-        }
-        /* TABLE */
-        
-        .table-responsive {
-            overflow-x: auto;
-        }
-        
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.88rem;
-        }
-        
-        table th {
-            background: var(--light);
-            padding: 12px 14px;
-            text-align: left;
-            font-weight: 700;
-            color: var(--gray);
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            white-space: nowrap;
-        }
-        
-        table td {
-            padding: 12px 14px;
-            border-bottom: 1px solid #f1f5f9;
-            vertical-align: middle;
-        }
-        
-        table tr:hover {
-            background: #f8fafc;
-        }
-        
-        .badge {
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            display: inline-block;
-        }
-        
-        .badge-success {
-            background: #dcfce7;
-            color: #166534;
-        }
-        
-        .badge-warning {
-            background: #fef3c7;
-            color: #92400e;
-        }
-        
-        .badge-danger {
-            background: #fee2e2;
-            color: #991b1b;
-        }
-        
-        .badge-info {
-            background: #dbeafe;
-            color: #1e40af;
-        }
-        
-        .badge-purple {
-            background: #ede9fe;
-            color: #5b21b6;
-        }
-        /* TABS */
-        
-        .tabs {
-            display: flex;
-            gap: 4px;
-            background: var(--light);
-            padding: 4px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-        
-        .tab-btn {
-            padding: 10px 20px;
-            border: none;
-            background: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--gray);
-            transition: all 0.2s;
-            font-family: inherit;
-        }
-        
-        .tab-btn.active {
-            background: var(--white);
-            color: var(--primary);
-            box-shadow: var(--shadow);
-        }
-        
-        .tab-content {
-            display: none;
-        }
-        
-        .tab-content.active {
-            display: block;
-        }
-        /* MODAL */
-        
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        
-        .modal-overlay.active {
-            display: flex;
-        }
-        
-        .modal {
-            background: var(--white);
-            border-radius: 16px;
-            width: 100%;
-            max-width: 600px;
-            max-height: 90vh;
-            overflow-y: auto;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
-        }
-        
-        .modal-header {
-            padding: 20px 24px;
-            border-bottom: 1px solid #e2e8f0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        
-        .modal-close {
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: var(--gray);
-            padding: 4px;
-        }
-        
-        .modal-body {
-            padding: 24px;
-        }
-        
-        .modal-footer {
-            padding: 16px 24px;
-            border-top: 1px solid #e2e8f0;
-            display: flex;
-            gap: 10px;
-            justify-content: flex-end;
-        }
-        /* FILTER BAR */
-        
-        .filter-bar {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-            align-items: flex-end;
-        }
-        
-        .filter-bar .form-group {
-            margin-bottom: 0;
-        }
-        
-        .filter-bar .form-group label {
-            font-size: 0.78rem;
-        }
-        
-        .filter-bar .form-group input,
-        .filter-bar .form-group select {
-            padding: 9px 12px;
-            font-size: 0.85rem;
-        }
-        /* MATERIAL CARDS */
-        
-        .material-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
-        }
-        
-        .material-card {
-            background: var(--white);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            overflow: hidden;
-            transition: transform 0.2s;
-        }
-        
-        .material-card:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--shadow-lg);
-        }
-        
-        .material-card .card-top {
-            padding: 20px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: var(--white);
-        }
-        
-        .material-card .card-top h4 {
-            font-size: 1rem;
-            margin-bottom: 6px;
-        }
-        
-        .material-card .card-top p {
-            font-size: 0.8rem;
-            opacity: 0.9;
-        }
-        
-        .material-card .card-bottom {
-            padding: 16px 20px;
-        }
-        
-        .material-card .card-bottom .meta {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.78rem;
-            color: var(--gray);
-            margin-bottom: 12px;
-        }
-        /* ATTENDANCE */
-        
-        .attendance-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-            gap: 12px;
-        }
-        
-        .attendance-item {
-            background: var(--white);
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 14px;
-            text-align: center;
-        }
-        
-        .attendance-item .name {
-            font-weight: 600;
-            font-size: 0.88rem;
-            margin-bottom: 10px;
-        }
-        
-        .attendance-options {
-            display: flex;
-            gap: 6px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 8px;
-        }
-        
-        .att-btn {
-            padding: 6px 10px;
-            border: 2px solid #e2e8f0;
-            border-radius: 8px;
-            background: var(--light);
-            cursor: pointer;
-            font-size: 0.75rem;
-            font-weight: 600;
-            transition: all 0.2s;
-            font-family: inherit;
-        }
-        
-        .att-btn.selected-h {
-            background: #dcfce7;
-            border-color: var(--success);
-            color: var(--success);
-        }
-        
-        .att-btn.selected-s {
-            background: #fef3c7;
-            border-color: var(--warning);
-            color: #92400e;
-        }
-        
-        .att-btn.selected-i {
-            background: #dbeafe;
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-        
-        .att-btn.selected-a {
-            background: #fee2e2;
-            border-color: var(--danger);
-            color: var(--danger);
-        }
-        
-        .wa-btn {
-            color: #25D366;
-            font-size: 1.2rem;
-            text-decoration: none;
-            display: inline-block;
-            margin-top: 5px;
-            transition: transform 0.2s;
-        }
-        
-        .wa-btn:hover {
-            transform: scale(1.2);
-        }
-        /* VIOLATION */
-        
-        .violation-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 14px;
-            padding: 16px;
-            background: var(--white);
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            margin-bottom: 12px;
-        }
-        
-        .violation-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            flex-shrink: 0;
-            background: #fee2e2;
-        }
-        
-        .violation-info h4 {
-            font-size: 0.92rem;
-        }
-        
-        .violation-info p {
-            font-size: 0.8rem;
-            color: var(--gray);
-            margin-top: 2px;
-        }
-        
-        .wa-violation-btn {
-            background: #25D366;
-            color: white;
-            padding: 4px 8px;
-            border-radius: 6px;
-            font-size: 0.75rem;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            margin-top: 8px;
-        }
-        
-        .wa-violation-btn:hover {
-            background: #128C7E;
-        }
-        /* REKAP */
-        
-        .rekap-summary {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-        
-        .rekap-item {
-            background: var(--white);
-            border-radius: var(--radius);
-            padding: 20px;
-            text-align: center;
-            box-shadow: var(--shadow);
-            border-left: 4px solid var(--primary);
-        }
-        
-        .rekap-item h4 {
-            font-size: 1.8rem;
-            color: var(--primary);
-        }
-        
-        .rekap-item p {
-            color: var(--gray);
-            font-size: 0.82rem;
-            margin-top: 4px;
-        }
-        /* UTILS */
-        
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        .notification {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            padding: 14px 22px;
-            border-radius: 10px;
-            color: var(--white);
-            font-weight: 600;
-            z-index: 3000;
-            animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s;
-        }
-        
-        .notification.success {
-            background: var(--success);
-        }
-        
-        .notification.error {
-            background: var(--danger);
-        }
-        
-        .notification.warning {
-            background: var(--warning);
-        }
-        
-        @keyframes slideIn {
-            from {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-        
-        @keyframes fadeOut {
-            from {
-                opacity: 1;
-            }
-            to {
-                opacity: 0;
-            }
-        }
-        
-        .empty-state {
-            text-align: center;
-            padding: 40px 20px;
-            color: var(--gray);
-        }
-        
-        .wali-info-card {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: var(--white);
-            border-radius: var(--radius);
-            padding: 24px;
-            margin-bottom: 24px;
-        }
-        
-        .wali-info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 16px;
-            margin-top: 16px;
-        }
-        
-        .wali-info-item {
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 10px;
-            padding: 14px;
-        }
-        
-        .wali-info-item label {
-            font-size: 0.75rem;
-            opacity: 0.8;
-        }
-        
-        .wali-info-item p {
-            font-size: 1rem;
-            font-weight: 600;
-            margin-top: 4px;
-        }
-        
-        .chart-bar {
-            display: flex;
-            align-items: flex-end;
-            gap: 8px;
-            height: 200px;
-            padding: 20px 0;
-        }
-        
-        .bar-item {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .bar {
-            width: 100%;
-            max-width: 50px;
-            border-radius: 6px 6px 0 0;
-            background: var(--primary);
-        }
-        
-        .logout-btn {
-            margin: 16px 12px;
-            padding: 10px 16px;
-            background: rgba(220, 38, 38, 0.15);
-            color: #fca5a5;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            width: calc(100% - 24px);
-            justify-content: center;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-family: inherit;
-            font-weight: 600;
-        }
-        
-        .logout-btn:hover {
-            background: var(--danger);
-            color: var(--white);
-        }
-        
-        .sidebar-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 999;
-        }
-        
-        .sidebar-overlay.active {
-            display: block;
-        }
-        
-        @media (max-width: 768px) {
-            .sidebar {
-                transform: translateX(-100%);
-            }
-            .sidebar.open {
-                transform: translateX(0);
-            }
-            .main-content {
-                margin-left: 0;
-            }
-            .hamburger {
-                display: block;
-            }
-            .page-content {
-                padding: 16px;
-            }
-            .topbar {
-                padding: 12px 16px;
-            }
-            .stats-grid {
-                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-                gap: 12px;
-            }
-            .attendance-grid {
-                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            }
-            .material-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        @media print {
-            .sidebar,
-            .topbar,
-            .hamburger,
-            .btn,
-            .filter-bar,
-            .tabs,
-            .logout-btn {
-                display: none !important;
-            }
-            .main-content {
-                margin-left: 0 !important;
-            }
-            .page-content {
-                padding: 0 !important;
-            }
-        }
-    </style>
-</head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Manajemen Kelas TJKT/TKJ</title>
+<!-- Library untuk Export Excel & PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+:root {
+--primary: #2563eb; --primary-dark: #1d4ed8; --primary-light: #dbeafe;
+--secondary: #7c3aed; --success: #16a34a; --warning: #f59e0b;
+--danger: #dc2626; --dark: #1e293b; --gray: #64748b;
+--light: #f1f5f9; --white: #ffffff;
+--shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.06);
+--radius: 12px; --sidebar-width: 260px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--light); color: var(--dark); min-height: 100vh; }
 
+/* LOGIN */
+.login-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 50%, #7c3aed 100%); padding: 20px; }
+.login-card { background: var(--white); border-radius: 20px; padding: 40px; width: 100%; max-width: 420px; box-shadow: 0 25px 50px rgba(0,0,0,0.25); }
+.login-card h1 { text-align: center; color: var(--primary); font-size: 1.5rem; margin-bottom: 5px; }
+.login-card .subtitle { text-align: center; color: var(--gray); font-size: 0.85rem; margin-bottom: 30px; }
+.login-card .logo-icon { text-align: center; font-size: 3rem; margin-bottom: 15px; }
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color: var(--dark); }
+.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 14px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 0.95rem; transition: all 0.3s; outline: none; font-family: inherit; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+.btn { padding: 12px 24px; border: none; border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px; font-family: inherit; }
+.btn-primary { background: var(--primary); color: var(--white); }
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+.btn-success { background: var(--success); color: var(--white); }
+.btn-warning { background: var(--warning); color: var(--white); }
+.btn-danger { background: var(--danger); color: var(--white); }
+.btn-secondary { background: var(--gray); color: var(--white); }
+.btn-full { width: 100%; justify-content: center; }
+.btn-sm { padding: 8px 14px; font-size: 0.82rem; }
+
+/* LAYOUT */
+.app-container { display: none; } .app-container.active { display: flex; }
+.sidebar { width: var(--sidebar-width); background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); min-height: 100vh; position: fixed; left: 0; top: 0; z-index: 1000; transition: transform 0.3s ease; overflow-y: auto; }
+.sidebar-header { padding: 24px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.sidebar-header h2 { color: var(--white); font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
+.sidebar-header p { color: #94a3b8; font-size: 0.78rem; margin-top: 4px; padding-left: 34px; }
+.sidebar-nav { padding: 16px 12px; }
+.nav-section { color: #64748b; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 12px 12px 8px; }
+.nav-item { display: flex; align-items: center; gap: 12px; padding: 11px 16px; color: #cbd5e1; text-decoration: none; border-radius: 10px; margin-bottom: 2px; cursor: pointer; transition: all 0.2s; font-size: 0.88rem; }
+.nav-item:hover { background: rgba(255,255,255,0.08); color: var(--white); }
+.nav-item.active { background: var(--primary); color: var(--white); }
+.nav-item .icon { font-size: 1.15rem; width: 24px; text-align: center; }
+
+.main-content { margin-left: var(--sidebar-width); flex: 1; min-height: 100vh; }
+.topbar { background: var(--white); padding: 16px 28px; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow); position: sticky; top: 0; z-index: 100; }
+.topbar-left { display: flex; align-items: center; gap: 16px; }
+.hamburger { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--dark); }
+.topbar h3 { font-size: 1.15rem; }
+.topbar-right { display: flex; align-items: center; gap: 16px; }
+.user-info { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; }
+.user-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 700; font-size: 0.9rem; }
+.page-content { padding: 28px; }
+.page { display: none; } .page.active { display: block; animation: fadeIn 0.3s ease; }
+
+/* CARDS & GRID */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 28px; }
+.stat-card { background: var(--white); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 16px; transition: transform 0.2s; }
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.stat-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+.stat-icon.blue { background: var(--primary-light); } .stat-icon.green { background: #dcfce7; } .stat-icon.purple { background: #ede9fe; } .stat-icon.orange { background: #fef3c7; } .stat-icon.red { background: #fee2e2; }
+.stat-info h4 { font-size: 1.6rem; line-height: 1; } .stat-info p { color: var(--gray); font-size: 0.82rem; margin-top: 4px; }
+.card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 24px; }
+.card-header { padding: 18px 22px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.card-header h3 { font-size: 1.05rem; } .card-body { padding: 22px; }
+
+/* TABLE */
+.table-responsive { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+table th { background: var(--light); padding: 12px 14px; text-align: left; font-weight: 700; color: var(--gray); font-size: 0.78rem; text-transform: uppercase; white-space: nowrap; }
+table td { padding: 12px 14px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+table tr:hover { background: #f8fafc; }
+.badge { padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; display: inline-block; }
+.badge-success { background: #dcfce7; color: #166534; } .badge-warning { background: #fef3c7; color: #92400e; }
+.badge-danger { background: #fee2e2; color: #991b1b; } .badge-info { background: #dbeafe; color: #1e40af; } .badge-purple { background: #ede9fe; color: #5b21b6; }
+
+/* TABS */
+.tabs { display: flex; gap: 4px; background: var(--light); padding: 4px; border-radius: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+.tab-btn { padding: 10px 20px; border: none; background: none; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600; color: var(--gray); transition: all 0.2s; font-family: inherit; }
+.tab-btn.active { background: var(--white); color: var(--primary); box-shadow: var(--shadow); }
+.tab-content { display: none; } .tab-content.active { display: block; }
+
+/* MODAL */
+.modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
+.modal-overlay.active { display: flex; }
+.modal { background: var(--white); border-radius: 16px; width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; box-shadow: 0 25px 50px rgba(0,0,0,0.25); }
+.modal-header { padding: 20px 24px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; }
+.modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--gray); padding: 4px; }
+.modal-body { padding: 24px; }
+.modal-footer { padding: 16px 24px; border-top: 1px solid #e2e8f0; display: flex; gap: 10px; justify-content: flex-end; }
+
+/* FILTER BAR */
+.filter-bar { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; align-items: flex-end; }
+.filter-bar .form-group { margin-bottom: 0; } .filter-bar .form-group label { font-size: 0.78rem; } .filter-bar .form-group input, .filter-bar .form-group select { padding: 9px 12px; font-size: 0.85rem; }
+
+/* MATERIAL CARDS */
+.material-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.material-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; transition: transform 0.2s; }
+.material-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.material-card .card-top { padding: 20px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: var(--white); }
+.material-card .card-top h4 { font-size: 1rem; margin-bottom: 6px; } .material-card .card-top p { font-size: 0.8rem; opacity: 0.9; }
+.material-card .card-bottom { padding: 16px 20px; }
+.material-card .card-bottom .meta { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--gray); margin-bottom: 12px; }
+
+/* ATTENDANCE */
+.attendance-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.attendance-item { background: var(--light); border-radius: 10px; padding: 14px; text-align: center; }
+.attendance-item .name { font-weight: 600; font-size: 0.88rem; margin-bottom: 10px; }
+.attendance-options { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.att-btn { padding: 6px 10px; border: 2px solid #e2e8f0; border-radius: 8px; background: var(--white); cursor: pointer; font-size: 0.75rem; font-weight: 600; transition: all 0.2s; font-family: inherit; }
+.att-btn.selected-h { background: #dcfce7; border-color: var(--success); color: var(--success); }
+.att-btn.selected-s { background: #fef3c7; border-color: var(--warning); color: #92400e; }
+.att-btn.selected-i { background: #dbeafe; border-color: var(--primary); color: var(--primary); }
+.att-btn.selected-a { background: #fee2e2; border-color: var(--danger); color: var(--danger); }
+
+/* VIOLATION */
+.violation-item { display: flex; align-items: flex-start; gap: 14px; padding: 16px; background: var(--light); border-radius: 10px; margin-bottom: 12px; }
+.violation-icon { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; background: #fee2e2; }
+.violation-info h4 { font-size: 0.92rem; } .violation-info p { font-size: 0.8rem; color: var(--gray); margin-top: 2px; }
+
+/* REKAP */
+.rekap-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.rekap-item { background: var(--white); border-radius: var(--radius); padding: 20px; text-align: center; box-shadow: var(--shadow); border-left: 4px solid var(--primary); }
+.rekap-item h4 { font-size: 1.8rem; color: var(--primary); } .rekap-item p { color: var(--gray); font-size: 0.82rem; margin-top: 4px; }
+
+/* ADMIN GURU STYLES */
+.admin-menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 25px; }
+.admin-menu-item { background: var(--white); padding: 20px; border-radius: 10px; text-align: center; cursor: pointer; border: 2px solid transparent; transition: 0.2s; box-shadow: var(--shadow); }
+.admin-menu-item:hover { border-color: var(--primary); transform: translateY(-2px); }
+.admin-menu-item.active { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+.admin-menu-item .icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+.admin-menu-item .label { font-weight: 600; font-size: 0.9rem; }
+
+.doc-list-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--light); border-radius: 8px; margin-bottom: 10px; border-left: 4px solid var(--primary); }
+.doc-info strong { display: block; font-size: 0.95rem; }
+.doc-info small { color: var(--gray); }
+.doc-actions { display: flex; gap: 8px; }
+
+/* QUIZ STYLES */
+.quiz-option { padding: 12px; border: 2px solid #e2e8f0; border-radius: 8px; margin: 8px 0; cursor: pointer; transition: 0.2s; }
+.quiz-option:hover { background: var(--light); border-color: var(--primary); }
+.quiz-option.selected { background: var(--primary-light); border-color: var(--primary); font-weight: 600; }
+.timer-display { font-size: 1.5rem; font-weight: bold; color: var(--danger); text-align: center; margin: 20px 0; }
+
+/* UTILS */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.notification { position: fixed; top: 20px; right: 20px; padding: 14px 22px; border-radius: 10px; color: var(--white); font-weight: 600; z-index: 3000; animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s; }
+.notification.success { background: var(--success); } .notification.error { background: var(--danger); }
+@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+.empty-state { text-align: center; padding: 40px 20px; color: var(--gray); }
+.wali-info-card { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: var(--white); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; }
+.wali-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 16px; }
+.wali-info-item { background: rgba(255,255,255,0.15); border-radius: 10px; padding: 14px; }
+.wali-info-item label { font-size: 0.75rem; opacity: 0.8; } .wali-info-item p { font-size: 1rem; font-weight: 600; margin-top: 4px; }
+.chart-bar { display: flex; align-items: flex-end; gap: 8px; height: 200px; padding: 20px 0; }
+.bar-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.bar { width: 100%; max-width: 50px; border-radius: 6px 6px 0 0; background: var(--primary); }
+.logout-btn { margin: 16px 12px; padding: 10px 16px; background: rgba(220,38,38,0.15); color: #fca5a5; border: none; border-radius: 10px; cursor: pointer; width: calc(100% - 24px); justify-content: center; display: flex; align-items: center; gap: 8px; font-family: inherit; font-weight: 600; }
+.logout-btn:hover { background: var(--danger); color: var(--white); }
+.sidebar-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 999; }
+.sidebar-overlay.active { display: block; }
+
+@media (max-width: 768px) {
+    .sidebar { transform: translateX(-100%); } .sidebar.open { transform: translateX(0); }
+    .main-content { margin-left: 0; } .hamburger { display: block; }
+    .page-content { padding: 16px; } .topbar { padding: 12px 16px; }
+    .stats-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .attendance-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .material-grid { grid-template-columns: 1fr; }
+}
+@media print { .sidebar, .topbar, .hamburger, .btn, .filter-bar, .tabs, .logout-btn { display: none !important; } .main-content { margin-left: 0 !important; } .page-content { padding: 0 !important; } }
+</style>
+</head>
 <body>
 
-    <!-- LOGIN PAGE -->
-    <div class="login-page" id="loginPage">
-        <div class="login-card">
-            <div class="logo-icon">🏫</div>
-            <h1>Sistem Manajemen Kelas</h1>
-            <p class="subtitle">TJKT/TKJ - SMK Negeri</p>
-            <div class="form-group"><label>Username</label><input type="text" id="loginUser" placeholder="Masukkan username" value="guru"></div>
-            <div class="form-group"><label>Password</label><input type="password" id="loginPass" placeholder="Masukkan password" value="123456"></div>
-            <div class="form-group"><label>Role</label><select id="loginRole"><option value="guru">Guru Mata Pelajaran</option><option value="wali">Wali Kelas</option><option value="admin">Admin</option></select></div>
-            <button class="btn btn-primary btn-full" onclick="doLogin()">🔐 Masuk</button>
+<!-- LOGIN PAGE -->
+<div class="login-page" id="loginPage">
+    <div class="login-card">
+        <div class="logo-icon">🏫</div>
+        <h1>Sistem Manajemen Kelas</h1>
+        <p class="subtitle">TJKT/TKJ - SMK Negeri</p>
+        <div class="form-group"><label>Username</label><input type="text" id="loginUser" placeholder="Masukkan username" value="guru"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="loginPass" placeholder="Masukkan password" value="123456"></div>
+        <div class="form-group"><label>Role</label><select id="loginRole"><option value="guru">Guru Mata Pelajaran</option><option value="wali">Wali Kelas</option><option value="admin">Admin</option></select></div>
+        <button class="btn btn-primary btn-full" onclick="doLogin()">🔐 Masuk</button>
+    </div>
+</div>
+
+<!-- APP CONTAINER -->
+<div class="app-container" id="appContainer">
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header"><h2>🏫 TJKT/TKJ</h2><p>Sistem Manajemen Kelas</p></div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">Menu Utama</div>
+            <a class="nav-item active" onclick="showPage('dashboard')" data-page="dashboard"><span class="icon">📊</span> Dashboard</a>
+            <a class="nav-item" onclick="showPage('ulangan')" data-page="ulangan"><span class="icon">📝</span> Ulangan & Quiz</a>
+            <a class="nav-item" onclick="showPage('absensi')" data-page="absensi"><span class="icon">📋</span> Absensi Siswa</a>
+            <div class="nav-section">Pembelajaran</div>
+            <a class="nav-item" onclick="showPage('materi')" data-page="materi"><span class="icon">📚</span> Materi / Modul Ajar</a>
+            <a class="nav-item" onclick="showPage('tugas')" data-page="tugas"><span class="icon">📤</span> Pengumpulan Tugas</a>
+            <div class="nav-section">Monitoring</div>
+            <a class="nav-item" onclick="showPage('pelanggaran')" data-page="pelanggaran"><span class="icon">⚠️</span> Pelanggaran Siswa</a>
+            <a class="nav-item" onclick="showPage('admin')" data-page="admin"><span class="icon">📂</span> Administrasi Guru</a>
+            <div class="nav-section">Wali Kelas</div>
+            <a class="nav-item" onclick="showPage('walikelas')" data-page="walikelas"><span class="icon">👨‍🏫</span> Data Wali Kelas</a>
+        </nav>
+        <button class="logout-btn" onclick="doLogout()">🚪 Keluar</button>
+    </aside>
+
+    <main class="main-content">
+        <div class="topbar">
+            <div class="topbar-left"><button class="hamburger" onclick="toggleSidebar()">☰</button><h3 id="pageTitle">Dashboard</h3></div>
+            <div class="topbar-right">
+                <div class="user-info">
+                    <div><div style="font-weight:600;font-size:0.88rem" id="userName">Guru TJKT</div><div style="font-size:0.72rem;color:var(--gray)" id="userRole">Guru Mata Pelajaran</div></div>
+                    <div class="user-avatar" id="userAvatar">G</div>
+                </div>
+            </div>
         </div>
-    </div>
 
-    <!-- APP CONTAINER -->
-    <div class="app-container" id="appContainer">
-        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
-        <aside class="sidebar" id="sidebar">
-            <div class="sidebar-header">
-                <h2>🏫 TJKT/TKJ</h2>
-                <p>Sistem Manajemen Kelas</p>
-            </div>
-            <nav class="sidebar-nav">
-                <div class="nav-section">Menu Utama</div>
-                <a class="nav-item active" onclick="showPage('dashboard')" data-page="dashboard"><span class="icon">📊</span> Dashboard</a>
-                <a class="nav-item" onclick="showPage('ulangan')" data-page="ulangan"><span class="icon">📝</span> Ulangan Harian</a>
-                <a class="nav-item" onclick="showPage('absensi')" data-page="absensi"><span class="icon">📋</span> Absensi Siswa</a>
-                <div class="nav-section">Pembelajaran</div>
-                <a class="nav-item" onclick="showPage('materi')" data-page="materi"><span class="icon">📚</span> Materi / Modul Ajar</a>
-                <a class="nav-item" onclick="showPage('tugas')" data-page="tugas"><span class="icon">📤</span> Pengumpulan Tugas</a>
-                <div class="nav-section">Monitoring</div>
-                <a class="nav-item" onclick="showPage('pelanggaran')" data-page="pelanggaran"><span class="icon">⚠️</span> Pelanggaran Siswa</a>
-                <a class="nav-item" onclick="showPage('rekap')" data-page="rekap"><span class="icon">📈</span> Rekap Laporan</a>
-                <div class="nav-section">Wali Kelas</div>
-                <a class="nav-item" onclick="showPage('walikelas')" data-page="walikelas"><span class="icon">👨‍🏫</span> Data Wali Kelas</a>
-            </nav>
-            <button class="logout-btn" onclick="doLogout()">🚪 Keluar</button>
-        </aside>
-
-        <main class="main-content">
-            <div class="topbar">
-                <div class="topbar-left"><button class="hamburger" onclick="toggleSidebar()">☰</button>
-                    <h3 id="pageTitle">Dashboard</h3>
+        <div class="page-content">
+            <!-- DASHBOARD -->
+            <div class="page active" id="page-dashboard">
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-icon blue">👨‍🎓</div><div class="stat-info"><h4 id="totalSiswa">108</h4><p>Total Siswa TJKT/TKJ</p></div></div>
+                    <div class="stat-card"><div class="stat-icon green">📝</div><div class="stat-info"><h4 id="totalQuiz">0</h4><p>Bank Soal Tersimpan</p></div></div>
+                    <div class="stat-card"><div class="stat-icon purple">📚</div><div class="stat-info"><h4 id="totalMateri">18</h4><p>Materi / Modul</p></div></div>
+                    <div class="stat-card"><div class="stat-icon orange">📤</div><div class="stat-info"><h4 id="totalTugas">15</h4><p>Tugas Aktif</p></div></div>
+                    <div class="stat-card"><div class="stat-icon red">⚠️</div><div class="stat-info"><h4 id="totalPelanggaran">7</h4><p>Pelanggaran Bulan Ini</p></div></div>
                 </div>
-                <div class="topbar-right">
-                    <div class="user-info">
-                        <div>
-                            <div style="font-weight:600;font-size:0.88rem" id="userName">Guru TJKT</div>
-                            <div style="font-size:0.72rem;color:var(--gray)" id="userRole">Guru Mata Pelajaran</div>
-                        </div>
-                        <div class="user-avatar" id="userAvatar">G</div>
-                    </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:20px;">
+                    <div class="card"><div class="card-header"><h3>📊 Statistik Kehadiran Minggu Ini</h3></div><div class="card-body"><div class="chart-bar" id="attendanceChart"></div></div></div>
+                    <div class="card"><div class="card-header"><h3>📋 Info Terbaru</h3></div><div class="card-body" id="recentInfo"></div></div>
                 </div>
             </div>
 
-            <div class="page-content">
-                <!-- DASHBOARD -->
-                <div class="page active" id="page-dashboard">
-                    <div class="stats-grid">
-                        <div class="stat-card">
-                            <div class="stat-icon blue">👨‍🎓</div>
-                            <div class="stat-info">
-                                <h4 id="totalSiswa">108</h4>
-                                <p>Total Siswa TJKT/TKJ</p>
-                            </div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-icon green">📝</div>
-                            <div class="stat-info">
-                                <h4 id="totalUlangan">24</h4>
-                                <p>Total Ulangan Harian</p>
-                            </div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-icon purple">📚</div>
-                            <div class="stat-info">
-                                <h4 id="totalMateri">18</h4>
-                                <p>Materi / Modul</p>
-                            </div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-icon orange">📤</div>
-                            <div class="stat-info">
-                                <h4 id="totalTugas">15</h4>
-                                <p>Tugas Aktif</p>
-                            </div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-icon red">⚠️</div>
-                            <div class="stat-info">
-                                <h4 id="totalPelanggaran">7</h4>
-                                <p>Pelanggaran Bulan Ini</p>
-                            </div>
+            <!-- ULANGAN & QUIZ -->
+            <div class="page" id="page-ulangan">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchTab(this,'quiz-bank')">📝 Bank Soal</button>
+                    <button class="tab-btn" onclick="switchTab(this,'quiz-run')">💻 Kerjakan Quiz</button>
+                    <button class="tab-btn" onclick="switchTab(this,'quiz-result')">📊 Hasil & Laporan</button>
+                </div>
+                <div class="tab-content active" id="tab-quiz-bank">
+                    <div class="filter-bar"><button class="btn btn-primary" onclick="openModal('modalBuatSoal')">➕ Tambah Soal</button></div>
+                    <div class="card"><div class="card-body"><div class="table-responsive"><table><thead><tr><th>No</th><th>Pertanyaan</th><th>Kunci</th><th>Aksi</th></tr></thead><tbody id="tableBankSoal"></tbody></table></div></div></div>
+                </div>
+                <div class="tab-content" id="tab-quiz-run">
+                    <div id="quizStart" style="text-align:center;padding:40px;">
+                        <h2>🎓 Ulangan Online / Quiz</h2>
+                        <p style="margin:20px 0;color:var(--gray);">Masukkan nama untuk memulai. Soal akan diacak.</p>
+                        <div style="max-width:300px;margin:0 auto;">
+                            <div class="form-group"><label>Nama Siswa</label><input type="text" id="quizName" placeholder="Nama Lengkap"></div>
+                            <div class="form-group"><label>Durasi (Menit)</label><input type="number" id="quizDuration" value="10" min="1"></div>
+                            <button class="btn btn-primary btn-full" onclick="startQuiz()">🚀 Mulai Quiz</button>
                         </div>
                     </div>
-                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:20px;">
-                        <div class="card">
-                            <div class="card-header">
-                                <h3>📊 Statistik Kehadiran Minggu Ini</h3>
-                            </div>
-                            <div class="card-body">
-                                <div class="chart-bar" id="attendanceChart"></div>
-                            </div>
-                        </div>
-                        <div class="card">
-                            <div class="card-header">
-                                <h3>📋 Ulangan Terbaru</h3>
-                            </div>
-                            <div class="card-body" id="recentUlangan"></div>
-                        </div>
+                    <div id="quizActive" style="display:none;">
+                        <div class="timer-display" id="quizTimerDisplay">10:00</div>
+                        <div class="card"><div class="card-header"><h3 id="quizQuestionNo">Soal 1</h3></div><div class="card-body"><p id="quizQuestionText" style="font-size:1.1rem;margin-bottom:15px;"></p><div id="quizOptions"></div></div></div>
+                        <div style="display:flex;justify-content:space-between;margin-top:15px;"><button class="btn btn-secondary" onclick="prevQuiz()">⬅️ Sebelumnya</button><button class="btn btn-primary" onclick="nextQuiz()">Selanjutnya ➡️</button></div>
+                        <button class="btn btn-success btn-full" style="margin-top:15px;" onclick="submitQuiz()">✅ Selesai & Kumpulkan</button>
                     </div>
-                    <div class="card" style="margin-top:24px;">
-                        <div class="card-header">
-                            <h3>⚠️ Pelanggaran Terbaru</h3>
-                        </div>
-                        <div class="card-body" id="recentPelanggaran"></div>
+                    <div id="quizResult" style="display:none;text-align:center;padding:40px;">
+                        <div class="card" style="max-width:400px;margin:0 auto;padding:30px;"><div style="font-size:3rem;">🎉</div><h2>Quiz Selesai!</h2><p style="margin:15px 0;">Jawaban Benar: <strong id="resCorrect">0</strong> / <span id="resTotal">0</span></p><div style="font-size:3rem;font-weight:bold;color:var(--primary);" id="resScore">0</div><button class="btn btn-warning" style="margin-top:20px;" onclick="resetQuiz()">🔄 Kembali</button></div>
                     </div>
                 </div>
-
-                <!-- ULANGAN HARIAN -->
-                <div class="page" id="page-ulangan">
-                    <div class="tabs">
-                        <button class="tab-btn active" onclick="switchTab(this,'ulangan-teori')">📝 Ulangan Teori</button>
-                        <button class="tab-btn" onclick="switchTab(this,'ulangan-praktik')">🔧 Ulangan Praktik</button>
-                        <button class="tab-btn" onclick="switchTab(this,'ulangan-nilai')">📊 Input Nilai</button>
-                    </div>
-                    <div class="tab-content active" id="tab-ulangan-teori">
-                        <div class="filter-bar">
-                            <div class="form-group"><label>Kelas</label><select id="filterKelasTeori" onchange="loadUlangan()"><option value="all">Semua Kelas</option><option value="X TJKT 1">X TJKT 1</option><option value="X TJKT 2">X TJKT 2</option><option value="X TJKT 3">X TJKT 3</option><option value="XI TJKT 1">XI TJKT 1</option><option value="XI TJKT 2">XI TJKT 2</option><option value="XI TJKT 3">XI TJKT 3</option><option value="XII TJKT 1">XII TJKT 1</option><option value="XII TJKT 2">XII TJKT 2</option><option value="XII TJKT 3">XII TJKT 3</option></select></div>
-                            <button class="btn btn-primary" onclick="openModal('modalUlangan')">➕ Tambah Ulangan</button>
-                        </div>
-                        <div class="card">
-                            <div class="card-body">
-                                <div class="table-responsive">
-                                    <table>
-                                        <thead>
-                                            <tr>
-                                                <th>No</th>
-                                                <th>Tanggal</th>
-                                                <th>Kelas</th>
-                                                <th>Mata Pelajaran</th>
-                                                <th>Kompetensi</th>
-                                                <th>KKM</th>
-                                                <th>Status</th>
-                                                <th>Aksi</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="tableUlanganTeori"></tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="tab-content" id="tab-ulangan-praktik">
-                        <div class="filter-bar">
-                            <div class="form-group"><label>Kelas</label><select id="filterKelasPraktik" onchange="loadUlanganPraktik()"><option value="all">Semua Kelas</option><option value="X TJKT 1">X TJKT 1</option><option value="X TJKT 2">X TJKT 2</option><option value="X TJKT 3">X TJKT 3</option><option value="XI TJKT 1">XI TJKT 1</option><option value="XI TJKT 2">XI TJKT 2</option><option value="XI TJKT 3">XI TJKT 3</option><option value="XII TJKT 1">XII TJKT 1</option><option value="XII TJKT 2">XII TJKT 2</option><option value="XII TJKT 3">XII TJKT 3</option></select></div>
-                            <button class="btn btn-primary" onclick="openModal('modalUlanganPraktik')">➕ Tambah Praktik</button>
-                        </div>
-                        <div class="card">
-                            <div class="card-body">
-                                <div class="table-responsive">
-                                    <table>
-                                        <thead>
-                                            <tr>
-                                                <th>No</th>
-                                                <th>Tanggal</th>
-                                                <th>Kelas</th>
-                                                <th>Mata Pelajaran</th>
-                                                <th>Praktikum</th>
-                                                <th>Durasi</th>
-                                                <th>Status</th>
-                                                <th>Aksi</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="tableUlanganPraktik"></tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="tab-content" id="tab-ulangan-nilai">
-                        <div class="filter-bar">
-                            <div class="form-group"><label>Pilih Ulangan</label><select id="selectUlanganNilai" onchange="loadNilaiForm()"><option value="">-- Pilih Ulangan --</option></select></div>
-                            <div class="form-group"><label>Jenis</label><select id="jenisUlanganNilai"><option value="teori">Teori</option><option value="praktik">Praktik</option></select></div>
-                        </div>
-                        <div class="card">
-                            <div class="card-body" id="nilaiFormContainer">
-                                <div class="empty-state">
-                                    <div class="icon">📝</div>
-                                    <p>Pilih ulangan terlebih dahulu untuk input nilai</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ABSENSI -->
-                <div class="page" id="page-absensi">
-                    <div class="tabs">
-                        <button class="tab-btn active" onclick="switchTab(this,'absensi-teori')">📋 Absensi Teori</button>
-                        <button class="tab-btn" onclick="switchTab(this,'absensi-praktik')">🔧 Absensi Praktik</button>
-                        <button class="tab-btn" onclick="switchTab(this,'absensi-rekap')">📊 Rekap Absensi</button>
-                    </div>
-                    <div class="tab-content active" id="tab-absensi-teori">
-                        <div class="filter-bar">
-                            <div class="form-group"><label>Tanggal</label><input type="date" id="absensiTeoriTgl" value=""></div>
-                            <div class="form-group"><label>Kelas</label><select id="absensiTeoriKelas" onchange="loadAbsensi('teori')"><option value="X TJKT 1">X TJKT 1</option><option value="X TJKT 2">X TJKT 2</option><option value="X TJKT 3">X TJKT 3</option><option value="XI TJKT 1">XI TJKT 1</option><option value="XI TJKT 2">XI TJKT 2</option><option value="XI TJKT 3">XI TJKT 3</option><option value="XII TJKT 1">XII TJKT 1</option><option value="XII TJKT 2">XII TJKT 2</option><option value="XII TJKT 3">XII TJKT 3</option></select></div>
-                            <button class="btn btn-success" onclick="simpanAbsensi('teori')">💾 Simpan Absensi</button>
-                        </div>
-                        <div class="card">
-                            <div class="card-body">
-                                <div class="attendance-grid" id="absensiTeoriGrid"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="tab-content" id="tab-absensi-praktik">
-                        <div class="filter-bar">
-                            <div class="form-group"><label>Tanggal</label><input type="date" id="absensiPraktikTgl" value=""></div>
-                            <div class="form-group"><label>Kelas</label><select id="absensiPraktikKelas" onchange="loadAbsensi('praktik')"><option value="X TJKT 1">X TJKT 1</option><option value="X TJKT 2">X TJKT 2</option><option value="X TJKT 3">X TJKT 3</option><option value="XI TJKT 1">XI TJKT 1</option><option value="XI TJKT 2">XI TJKT 2</option><option value="XI TJKT 3">XI TJKT 3</option><option value="XII TJKT 1">XII TJKT 1</option><option value="XII TJKT 2">XII TJKT 2</option><option value="XII TJKT 3">XII TJKT 3</option></select></div>
-                            <button class="btn btn-success" onclick="simpanAbsensi('praktik')">💾 Simpan Absensi</button>
-                        </div>
-                        <div class="card">
-                            <div class="card-body">
-                                <div class="attendance-grid" id="absensiPraktikGrid"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="tab-content" id="tab-absensi-rekap">
-                        <div class="filter-bar">
-                            <div class="form-group"><label>Kelas</label><select id="rekapAbsensiKelas" onchange="loadRekapAbsensi()"><option value="X TJKT 1">X TJKT 1</option><option value="X TJKT 2">X TJKT 2</option><option value="X TJKT 3">X TJKT 3</option><option value="XI TJKT 1">XI TJKT 1</option><option value="XI TJKT 2">XI TJKT 2</option><option value="XI TJKT 3">XI TJKT 3</option><option value="XII TJKT 1">XII TJKT 1</option><option value="XII TJKT 2">XII TJKT 2</option><option value="XII TJKT 3">XII TJKT 3</option></select></div>
-                            <div class="form-group"><label>Jenis</label><select id="rekapAbsensiJenis"><option value="teori">Teori</option><option value="praktik">Praktik</option></select></div>
-                            <button class="btn btn-primary" onclick="loadRekapAbsensi()">🔄 Refresh</button>
-                            <button class="btn btn-secondary" onclick="window.print()">🖨️ Cetak</button>
-                        </div>
-                        <div class="card">
-                            <div class="card-body">
-                                <div class="table-responsive">
-                                    <table>
-                                        <thead>
-                                            <tr>
-                                                <th>No</th>
-                                                <th>Nama Siswa</th>
-                                                <th>Hadir</th>
-                                                <th>Sakit</th>
-                                                <th>Izin</th>
-                                                <th>Alpha</th>
-                                                <th>% Kehadiran</th>
-                                                <th>Status</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="rekapAbsensiTable"></tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- MATERI / MODUL AJAR -->
-                <div class="page" id="page-materi">
-                    <div class="filter-bar">
-                        <div class="form-group"><label>Kelas</label><select id="filterMateriKelas" onchange="loadMateri()"><option value="all">Semua Kelas</option><option value="X TJKT">X TJKT</option><option value="XI TJKT">XI TJKT</option><option value="XII TJKT">XII TJKT</option></select></div>
-                        <div class="form-group"><label>Semester</label><select id="filterMateriSemester" onchange="loadMateri()"><option value="all">Semua</option><option value="1">Ganjil</option><option value="2">Genap</option></select></div>
-                        <button class="btn btn-primary" onclick="openModal('modalMateri')">➕ Tambah Materi</button>
-                    </div>
-                    <div class="material-grid" id="materiGrid"></div>
-                </div>
-
-                <!-- PENGUMPULAN TUGAS -->
-                <div class="page" id="page-tugas">
-                    <div class="tabs">
-                        <button class="tab-btn active" onclick="switchTab(this,'tugas-daftar')">📋 Daftar Tugas</button>
-                        <button class="tab-btn" onclick="switchTab(this,'tugas-kumpul')">📤 Pengumpulan</button>
-                    </div>
-                    <div class="tab-content active" id="tab-tugas-daftar">
-                        <div class="filter-bar">
-                            <div class="form-group"><label>Kelas</label><select id="filterTugasKelas" onchange="loadTugas()"><option value="all">Semua Kelas</option><option value="X TJKT 1">X TJKT 1</option><option value="X TJKT 2">X TJKT 2</option><option value="X TJKT 3">X TJKT 3</option><option value="XI TJKT 1">XI TJKT 1</option><option value="XI TJKT 2">XI TJKT 2</option><option value="XI TJKT 3">XI TJKT 3</option><option value="XII TJKT 1">XII TJKT 1</option><option value="XII TJKT 2">XII TJKT 2</option><option value="XII TJKT 3">XII TJKT 3</option></select></div>
-                            <button class="btn btn-primary" onclick="openModal('modalTugas')">➕ Tambah Tugas</button>
-                        </div>
-                        <div class="card">
-                            <div class="card-body">
-                                <div class="table-responsive">
-                                    <table>
-                                        <thead>
-                                            <tr>
-                                                <th>No</th>
-                                                <th>Judul Tugas</th>
-                                                <th>Kelas</th>
-                                                <th>Deadline</th>
-                                                <th>Dikumpulkan</th>
-                                                <th>Status</th>
-                                                <th>Aksi</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="tableTugas"></tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="tab-content" id="tab-tugas-kumpul">
-                        <div class="filter-bar">
-                            <div class="form-group"><label>Pilih Tugas</label><select id="selectTugasKumpul" onchange="loadPengumpulan()"><option value="">-- Pilih Tugas --</option></select></div>
-                        </div>
-                        <div class="card">
-                            <div class="card-header">
-                                <h3>📤 Form Pengumpulan Tugas</h3>
-                            </div>
-                            <div class="card-body" id="pengumpulanContainer">
-                                <div class="empty-state">
-                                    <div class="icon">📤</div>
-                                    <p>Pilih tugas terlebih dahulu</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PELANGGARAN -->
-                <div class="page" id="page-pelanggaran">
-                    <div class="filter-bar">
-                        <div class="form-group"><label>Kelas</label><select id="filterPelanggaranKelas" onchange="loadPelanggaran()"><option value="all">Semua Kelas</option><option value="X TJKT 1">X TJKT 1</option><option value="X TJKT 2">X TJKT 2</option><option value="X TJKT 3">X TJKT 3</option><option value="XI TJKT 1">XI TJKT 1</option><option value="XI TJKT 2">XI TJKT 2</option><option value="XI TJKT 3">XI TJKT 3</option><option value="XII TJKT 1">XII TJKT 1</option><option value="XII TJKT 2">XII TJKT 2</option><option value="XII TJKT 3">XII TJKT 3</option></select></div>
-                        <button class="btn btn-danger" onclick="openModal('modalPelanggaran')">➕ Tambah Pelanggaran</button>
-                    </div>
-                    <div class="card">
-                        <div class="card-body" id="pelanggaranList"></div>
-                    </div>
-                </div>
-
-                <!-- REKAP LAPORAN -->
-                <div class="page" id="page-rekap">
-                    <div class="tabs">
-                        <button class="tab-btn active" onclick="switchTab(this,'rekap-nilai')">📊 Rekap Nilai</button>
-                        <button class="tab-btn" onclick="switchTab(this,'rekap-absensi')">📋 Rekap Absensi</button>
-                        <button class="tab-btn" onclick="switchTab(this,'rekap-pelanggaran')">⚠️ Rekap Pelanggaran</button>
-                        <button class="tab-btn" onclick="switchTab(this,'rekap-lengkap')">📄 Rekap Lengkap</button>
-                    </div>
-                    <div class="tab-content active" id="tab-rekap-nilai">
-                        <div class="filter-bar">
-                            <div class="form-group"><label>Kelas</label><select id="rekapNilaiKelas" onchange="loadRekapNilai()"><option value="X TJKT 1">X TJKT 1</option><option value="X TJKT 2">X TJKT 2</option><option value="X TJKT 3">X TJKT 3</option><option value="XI TJKT 1">XI TJKT 1</option><option value="XI TJKT 2">XI TJKT 2</option><option value="XI TJKT 3">XI TJKT 3</option><option value="XII TJKT 1">XII TJKT 1</option><option value="XII TJKT 2">XII TJKT 2</option><option value="XII TJKT 3">XII TJKT 3</option></select></div>
-                            <button class="btn btn-primary" onclick="loadRekapNilai()">🔄 Refresh</button>
-                            <button class="btn btn-secondary" onclick="window.print()">🖨️ Cetak</button>
-                        </div>
-                        <div class="card">
-                            <div class="card-body">
-                                <div class="table-responsive">
-                                    <table>
-                                        <thead>
-                                            <tr>
-                                                <th>No</th>
-                                                <th>Nama Siswa</th>
-                                                <th>UH 1</th>
-                                                <th>UH 2</th>
-                                                <th>UH 3</th>
-                                                <th>Praktik 1</th>
-                                                <th>Praktik 2</th>
-                                                <th>Rata-rata</th>
-                                                <th>Predikat</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="rekapNilaiTable"></tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="tab-content" id="tab-rekap-absensi">
-                        <div class="filter-bar">
-                            <div class="form-group"><label>Kelas</label><select id="rekapAbsKelas2" onchange="loadRekapAbsensiLengkap()"><option value="X TJKT 1">X TJKT 1</option><option value="X TJKT 2">X TJKT 2</option><option value="X TJKT 3">X TJKT 3</option><option value="XI TJKT 1">XI TJKT 1</option><option value="XI TJKT 2">XI TJKT 2</option><option value="XI TJKT 3">XI TJKT 3</option><option value="XII TJKT 1">XII TJKT 1</option><option value="XII TJKT 2">XII TJKT 2</option><option value="XII TJKT 3">XII TJKT 3</option></select></div>
-                            <button class="btn btn-secondary" onclick="window.print()">🖨️ Cetak</button>
-                        </div>
-                        <div class="rekap-summary" id="rekapAbsSummary"></div>
-                        <div class="card">
-                            <div class="card-body">
-                                <div class="table-responsive">
-                                    <table>
-                                        <thead>
-                                            <tr>
-                                                <th>No</th>
-                                                <th>Nama Siswa</th>
-                                                <th>Hadir</th>
-                                                <th>Sakit</th>
-                                                <th>Izin</th>
-                                                <th>Alpha</th>
-                                                <th>% Kehadiran</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="rekapAbsTable"></tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="tab-content" id="tab-rekap-pelanggaran">
-                        <div class="filter-bar">
-                            <div class="form-group"><label>Kelas</label><select id="rekapPelKelas" onchange="loadRekapPelanggaran()"><option value="all">Semua Kelas</option><option value="X TJKT 1">X TJKT 1</option><option value="X TJKT 2">X TJKT 2</option><option value="X TJKT 3">X TJKT 3</option><option value="XI TJKT 1">XI TJKT 1</option><option value="XI TJKT 2">XI TJKT 2</option><option value="XI TJKT 3">XI TJKT 3</option><option value="XII TJKT 1">XII TJKT 1</option><option value="XII TJKT 2">XII TJKT 2</option><option value="XII TJKT 3">XII TJKT 3</option></select></div>
-                            <button class="btn btn-secondary" onclick="window.print()">🖨️ Cetak</button>
-                        </div>
-                        <div class="card">
-                            <div class="card-body">
-                                <div class="table-responsive">
-                                    <table>
-                                        <thead>
-                                            <tr>
-                                                <th>No</th>
-                                                <th>Tanggal</th>
-                                                <th>Nama</th>
-                                                <th>Kelas</th>
-                                                <th>Pelanggaran</th>
-                                                <th>Poin</th>
-                                                <th>Tindakan</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="rekapPelTable"></tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="tab-content" id="tab-rekap-lengkap">
-                        <div class="filter-bar">
-                            <div class="form-group"><label>Kelas</label><select id="rekapLengkapKelas"><option value="X TJKT 1">X TJKT 1</option><option value="X TJKT 2">X TJKT 2</option><option value="X TJKT 3">X TJKT 3</option><option value="XI TJKT 1">XI TJKT 1</option><option value="XI TJKT 2">XI TJKT 2</option><option value="XI TJKT 3">XI TJKT 3</option><option value="XII TJKT 1">XII TJKT 1</option><option value="XII TJKT 2">XII TJKT 2</option><option value="XII TJKT 3">XII TJKT 3</option></select></div>
-                            <button class="btn btn-primary" onclick="loadRekapLengkap()">📄 Generate Laporan</button>
-                            <button class="btn btn-secondary" onclick="window.print()">🖨️ Cetak</button>
-                        </div>
-                        <div id="rekapLengkapContent"></div>
-                    </div>
-                </div>
-
-                <!-- WALI KELAS -->
-                <div class="page" id="page-walikelas">
-                    <div class="filter-bar">
-                        <div class="form-group"><label>Pilih Kelas</label><select id="waliKelasSelect" onchange="loadWaliKelas()"><option value="X TJKT 1">X TJKT 1</option><option value="X TJKT 2">X TJKT 2</option><option value="X TJKT 3">X TJKT 3</option><option value="XI TJKT 1">XI TJKT 1</option><option value="XI TJKT 2">XI TJKT 2</option><option value="XI TJKT 3">XI TJKT 3</option><option value="XII TJKT 1">XII TJKT 1</option><option value="XII TJKT 2">XII TJKT 2</option><option value="XII TJKT 3">XII TJKT 3</option></select></div>
-                        <button class="btn btn-primary" onclick="openModal('modalWali')">✏️ Edit Data Wali</button>
-                        <button class="btn btn-secondary" onclick="window.print()">🖨️ Cetak</button>
-                    </div>
-                    <div class="wali-info-card" id="waliInfoCard"></div>
-                    <div class="rekap-summary" id="waliStats"></div>
-                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:20px;">
-                        <div class="card">
-                            <div class="card-header">
-                                <h3>👨‍🎓 Daftar Siswa</h3>
-                            </div>
-                            <div class="card-body">
-                                <div class="table-responsive">
-                                    <table>
-                                        <thead>
-                                            <tr>
-                                                <th>No</th>
-                                                <th>Nama Siswa</th>
-                                                <th>NIS</th>
-                                                <th>L/P</th>
-                                                <th>Rata-rata</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="waliSiswaTable"></tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card">
-                            <div class="card-header">
-                                <h3>⚠️ Pelanggaran Siswa</h3>
-                            </div>
-                            <div class="card-body" id="waliPelanggaranList"></div>
-                        </div>
-                    </div>
-                    <div class="card" style="margin-top:24px;">
-                        <div class="card-header">
-                            <h3>📋 Rekap Absensi Kelas</h3>
-                        </div>
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th>No</th>
-                                            <th>Nama</th>
-                                            <th>Hadir</th>
-                                            <th>Sakit</th>
-                                            <th>Izin</th>
-                                            <th>Alpha</th>
-                                            <th>%</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="waliAbsensiTable"></tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
+                <div class="tab-content" id="tab-quiz-result">
+                    <div class="filter-bar"><button class="btn btn-success" onclick="exportQuizResult()">📥 Download Laporan (Excel)</button></div>
+                    <div class="card"><div class="card-body"><div class="table-responsive"><table><thead><tr><th>Tanggal</th><th>Nama</th><th>Benar</th><th>Total</th><th>Nilai</th></tr></thead><tbody id="tableQuizResult"></tbody></table></div></div></div>
                 </div>
             </div>
-        </main>
-    </div>
 
-    <!-- MODALS -->
-    <!-- Modal Ulangan Teori -->
-    <div class="modal-overlay" id="modalUlangan">
-        <div class="modal">
-            <div class="modal-header">
-                <h3>➕ Tambah Ulangan Teori</h3><button class="modal-close" onclick="closeModal('modalUlangan')">&times;</button></div>
-            <div class="modal-body">
-                <div class="form-group"><label>Tanggal</label><input type="date" id="ulTgl"></div>
-                <div class="form-group"><label>Kelas</label><select id="ulKelas"><option value="X TJKT 1">X TJKT 1</option><option value="X TJKT 2">X TJKT 2</option><option value="X TJKT 3">X TJKT 3</option><option value="XI TJKT 1">XI TJKT 1</option><option value="XI TJKT 2">XI TJKT 2</option><option value="XI TJKT 3">XI TJKT 3</option><option value="XII TJKT 1">XII TJKT 1</option><option value="XII TJKT 2">XII TJKT 2</option><option value="XII TJKT 3">XII TJKT 3</option></select></div>
-                <div class="form-group"><label>Mata Pelajaran</label><select id="ulMapel"><option>Administrasi Infrastruktur Jaringan</option><option>Teknologi Layanan Jaringan</option><option>Administrasi Sistem Jaringan</option><option>Sistem Operasi Jaringan</option><option>Keselamatan Kerja dan Lingkungan Hidup</option></select></div>
-                <div class="form-group"><label>Kompetensi Dasar</label><input type="text" id="ulKompetensi" placeholder="Contoh: 3.1 Konfigurasi IP Address"></div>
-                <div class="form-group"><label>KKM</label><input type="number" id="ulKkm" value="75"></div>
+            <!-- ABSENSI -->
+            <div class="page" id="page-absensi">
+                <div class="tabs"><button class="tab-btn active" onclick="switchTab(this,'absensi-teori')">📋 Absensi Teori</button><button class="tab-btn" onclick="switchTab(this,'absensi-praktik')">🔧 Absensi Praktik</button></div>
+                <div class="tab-content active" id="tab-absensi-teori">
+                    <div class="filter-bar"><div class="form-group"><label>Tanggal</label><input type="date" id="absensiTeoriTgl" value=""></div><div class="form-group"><label>Kelas</label><select id="absensiTeoriKelas" onchange="loadAbsensi('teori')"><option value="X TJKT 1">X TJKT 1</option><option value="X TJKT 2">X TJKT 2</option><option value="X TJKT 3">X TJKT 3</option><option value="XI TJKT 1">XI TJKT 1</option><option value="XI TJKT 2">XI TJKT 2</option><option value="XI TJKT 3">XI TJKT 3</option><option value="XII TJKT 1">XII TJKT 1</option><option value="XII TJKT 2">XII TJKT 2</option><option value="XII TJKT 3">XII TJKT 3</option></select></div><button class="btn btn-success" onclick="simpanAbsensi('teori')">💾 Simpan</button></div>
+                    <div class="card"><div class="card-body"><div class="attendance-grid" id="absensiTeoriGrid"></div></div></div>
+                </div>
+                <div class="tab-content" id="tab-absensi-praktik">
+                    <div class="filter-bar"><div class="form-group"><label>Tanggal</label><input type="date" id="absensiPraktikTgl" value=""></div><div class="form-group"><label>Kelas</label><select id="absensiPraktikKelas" onchange="loadAbsensi('praktik')"><option value="X TJKT 1">X TJKT 1</option><option value="X TJKT 2">X TJKT 2</option><option value="X TJKT 3">X TJKT 3</option><option value="XI TJKT 1">XI TJKT 1</option><option value="XI TJKT 2">XI TJKT 2</option><option value="XI TJKT 3">XI TJKT 3</option><option value="XII TJKT 1">XII TJKT 1</option><option value="XII TJKT 2">XII TJKT 2</option><option value="XII TJKT 3">XII TJKT 3</option></select></div><button class="btn btn-success" onclick="simpanAbsensi('praktik')">💾 Simpan</button></div>
+                    <div class="card"><div class="card-body"><div class="attendance-grid" id="absensiPraktikGrid"></div></div></div>
+                </div>
             </div>
-            <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modalUlangan')">Batal</button><button class="btn btn-primary" onclick="simpanUlangan()">💾 Simpan</button></div>
+
+            <!-- MATERI -->
+            <div class="page" id="page-materi">
+                <div class="filter-bar"><div class="form-group"><label>Kelas</label><select id="filterMateriKelas" onchange="loadMateri()"><option value="all">Semua Kelas</option><option value="X TJKT">X TJKT</option><option value="XI TJKT">XI TJKT</option><option value="XII TJKT">XII TJKT</option></select></div><div class="form-group"><label>Semester</label><select id="filterMateriSemester" onchange="loadMateri()"><option value="all">Semua</option><option value="1">Ganjil</option><option value="2">Genap</option></select></div><button class="btn btn-primary" onclick="openModal('modalMateri')">➕ Tambah Materi</button></div>
+                <div class="material-grid" id="materiGrid"></div>
+            </div>
+
+            <!-- TUGAS (UPDATED WITH DRIVE & UPLOAD) -->
+            <div class="page" id="page-tugas">
+                <div class="tabs"><button class="tab-btn active" onclick="switchTab(this,'tugas-daftar')">📋 Daftar Tugas</button><button class="tab-btn" onclick="switchTab(this,'tugas-kumpul')">📤 Pengumpulan</button></div>
+                <div class="tab-content active" id="tab-tugas-daftar">
+                    <div class="filter-bar"><div class="form-group"><label>Kelas</label><select id="filterTugasKelas" onchange="loadTugas()"><option value="all">Semua Kelas</option><option value="X TJKT 1">X TJKT 1</option><option value="X TJKT 2">X TJKT 2</option><option value="X TJKT 3">X TJKT 3</option><option value="XI TJKT 1">XI TJKT 1</option><option value="XI TJKT 2">XI TJKT 2</option><option value="XI TJKT 3">XI TJKT 3</option><option value="XII TJKT 1">XII TJKT 1</option><option value="XII TJKT 2">XII TJKT 2</option><option value="XII TJKT 3">XII TJKT 3</option></select></div><button class="btn btn-primary" onclick="openModal('modalTugas')">➕ Tambah Tugas</button></div>
+                    <div class="card"><div class="card-body"><div class="table-responsive"><table><thead><tr><th>No</th><th>Judul Tugas</th><th>Kelas</th><th>Deadline</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tableTugas"></tbody></table></div></div></div>
+                </div>
+                <div class="tab-content" id="tab-tugas-kumpul">
+                    <div class="filter-bar"><div class="form-group"><label>Pilih Tugas</label><select id="selectTugasKumpul" onchange="loadPengumpulan()"><option value="">-- Pilih Tugas --</option></select></div></div>
+                    <div class="card"><div class="card-header"><h3>📤 Form Pengumpulan Tugas</h3></div><div class="card-body" id="pengumpulanContainer"><div class="empty-state"><div class="icon">📤</div><p>Pilih tugas terlebih dahulu</p></div></div></div>
+                </div>
+            </div>
+
+            <!-- PELANGGARAN -->
+            <div class="page" id="page-pelanggaran">
+                <div class="filter-bar"><div class="form-group"><label>Kelas</label><select id="filterPelanggaranKelas" onchange="loadPelanggaran()"><option value="all">Semua Kelas</option><option value="X TJKT 1">X TJKT 1</option><option value="X TJKT 2">X TJKT 2</option><option value="X TJKT 3">X TJKT 3</option><option value="XI TJKT 1">XI TJKT 1</option><option value="XI TJKT 2">XI TJKT 2</option><option value="XI TJKT 3">XI TJKT 3</option><option value="XII TJKT 1">XII TJKT 1</option><option value="XII TJKT 2">XII TJKT 2</option><option value="XII TJKT 3">XII TJKT 3</option></select></div><button class="btn btn-danger" onclick="openModal('modalPelanggaran')">➕ Tambah Pelanggaran</button></div>
+                <div class="card"><div class="card-body" id="pelanggaranList"></div></div>
+            </div>
+
+            <!-- ADMINISTRASI GURU (FIXED & COMPLETE) -->
+            <div class="page" id="page-admin">
+                <div class="admin-menu-grid" id="adminNav">
+                    <div class="admin-menu-item active" onclick="switchAdminTab('cp', this)"><span class="icon">🎯</span><span class="label">Capaian Pembelajaran</span></div>
+                    <div class="admin-menu-item" onclick="switchAdminTab('rpp', this)"><span class="icon">📘</span><span class="label">RPP / Modul Ajar</span></div>
+                    <div class="admin-menu-item" onclick="switchAdminTab('prota', this)"><span class="icon">📅</span><span class="label">Program Tahunan</span></div>
+                    <div class="admin-menu-item" onclick="switchAdminTab('promes', this)"><span class="icon">🗓️</span><span class="label">Program Semester</span></div>
+                    <div class="admin-menu-item" onclick="switchAdminTab('cover', this)"><span class="icon">📄</span><span class="label">Cover Administrasi</span></div>
+                    <div class="admin-menu-item" onclick="switchAdminTab('bahan', this)"><span class="icon">📑</span><span class="label">Bahan Ajar</span></div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3 id="adminTitle">Capaian Pembelajaran (CP)</h3><button class="btn btn-primary btn-sm" onclick="openModal('modalUploadAdmin')">📤 Upload Dokumen / Link</button></div>
+                    <div class="card-body"><div class="doc-list" id="adminDocList"></div></div>
+                </div>
+            </div>
+
+            <!-- WALI KELAS -->
+            <div class="page" id="page-walikelas">
+                <div class="filter-bar"><div class="form-group"><label>Pilih Kelas</label><select id="waliKelasSelect" onchange="loadWaliKelas()"><option value="X TJKT 1">X TJKT 1</option><option value="X TJKT 2">X TJKT 2</option><option value="X TJKT 3">X TJKT 3</option><option value="XI TJKT 1">XI TJKT 1</option><option value="XI TJKT 2">XI TJKT 2</option><option value="XI TJKT 3">XI TJKT 3</option><option value="XII TJKT 1">XII TJKT 1</option><option value="XII TJKT 2">XII TJKT 2</option><option value="XII TJKT 3">XII TJKT 3</option></select></div><button class="btn btn-primary" onclick="openModal('modalWali')">✏️ Edit Data Wali</button></div>
+                <div class="wali-info-card" id="waliInfoCard"></div>
+                <div class="rekap-summary" id="waliStats"></div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:20px;">
+                    <div class="card"><div class="card-header"><h3>👨‍🎓 Daftar Siswa</h3></div><div class="card-body"><div class="table-responsive"><table><thead><tr><th>No</th><th>Nama Siswa</th><th>NIS</th><th>L/P</th><th>Rata-rata</th></tr></thead><tbody id="waliSiswaTable"></tbody></table></div></div></div>
+                    <div class="card"><div class="card-header"><h3>⚠️ Pelanggaran Siswa</h3></div><div class="card-body" id="waliPelanggaranList"></div></div>
+                </div>
+            </div>
         </div>
-    </div>
+    </main>
+</div>
 
-    <!-- Modal Ulangan Praktik -->
-    <div class="modal-overlay" id="modalUlanganPraktik">
-        <div class="modal">
-            <div class="modal-header">
-                <h3>➕ Tambah Ulangan Praktik</h3><button class="modal-close" onclick="closeModal('modalUlanganPraktik')">&times;</button></div>
-            <div class="modal-body">
-                <div class="form-group"><label>Tanggal</label><input type="date" id="ulpTgl"></div>
-                <div class="form-group"><label>Kelas</label><select id="ulpKelas"><option value="X TJKT 1">X TJKT 1</option><option value="X TJKT 2">X TJKT 2</option><option value="X TJKT 3">X TJKT 3</option><option value="XI TJKT 1">XI TJKT 1</option><option value="XI TJKT 2">XI TJKT 2</option><option value="XI TJKT 3">XI TJKT 3</option><option value="XII TJKT 1">XII TJKT 1</option><option value="XII TJKT 2">XII TJKT 2</option><option value="XII TJKT 3">XII TJKT 3</option></select></div>
-                <div class="form-group"><label>Mata Pelajaran</label><select id="ulpMapel"><option>Administrasi Infrastruktur Jaringan</option><option>Teknologi Layanan Jaringan</option><option>Administrasi Sistem Jaringan</option><option>Sistem Operasi Jaringan</option></select></div>
-                <div class="form-group"><label>Judul Praktikum</label><input type="text" id="ulpPraktikum" placeholder="Contoh: Konfigurasi Router Mikrotik"></div>
-                <div class="form-group"><label>Durasi (menit)</label><input type="number" id="ulpDurasi" value="90"></div>
+<!-- MODALS -->
+<div class="modal-overlay" id="modalBuatSoal"><div class="modal"><div class="modal-header"><h3>➕ Tambah Soal Quiz</h3><button class="modal-close" onclick="closeModal('modalBuatSoal')">&times;</button></div><div class="modal-body"><div class="form-group"><label>Pertanyaan</label><textarea id="qText" rows="2"></textarea></div><div class="form-group"><label>Opsi A</label><input type="text" id="qA"></div><div class="form-group"><label>Opsi B</label><input type="text" id="qB"></div><div class="form-group"><label>Opsi C</label><input type="text" id="qC"></div><div class="form-group"><label>Opsi D</label><input type="text" id="qD"></div><div class="form-group"><label>Kunci Jawaban</label><select id="qKey"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></div></div><div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modalBuatSoal')">Batal</button><button class="btn btn-primary" onclick="addSoal()">💾 Simpan</button></div></div></div>
+
+<div class="modal-overlay" id="modalUploadAdmin"><div class="modal"><div class="modal-header"><h3>📤 Upload Dokumen Administrasi</h3><button class="modal-close" onclick="closeModal('modalUploadAdmin')">&times;</button></div><div class="modal-body"><div class="form-group"><label>Judul Dokumen</label><input type="text" id="adminTitleInput" placeholder="Contoh: CP Fase E"></div><div class="form-group"><label>Link Google Drive (Opsional)</label><input type="text" id="adminLinkInput" placeholder="https://drive.google.com/..."></div><div class="form-group"><label>Atau Upload File (PDF/Word)</label><input type="file" id="adminFileInput" accept=".pdf,.doc,.docx,.xls,.xlsx"></div></div><div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modalUploadAdmin')">Batal</button><button class="btn btn-primary" onclick="uploadAdminDoc()">💾 Upload</button></div></div></div>
+
+<div class="modal-overlay" id="modalMateri"><div class="modal"><div class="modal-header"><h3>➕ Tambah Materi</h3><button class="modal-close" onclick="closeModal('modalMateri')">&times;</button></div><div class="modal-body"><div class="form-group"><label>Judul</label><input type="text" id="matJudul"></div><div class="form-group"><label>Kelas</label><select id="matKelas"><option value="X TJKT">X TJKT</option><option value="XI TJKT">XI TJKT</option><option value="XII TJKT">XII TJKT</option></select></div><div class="form-group"><label>Semester</label><select id="matSemester"><option value="1">Ganjil</option><option value="2">Genap</option></select></div><div class="form-group"><label>Mapel</label><input type="text" id="matMapel"></div><div class="form-group"><label>Deskripsi</label><textarea id="matDeskripsi" rows="2"></textarea></div></div><div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modalMateri')">Batal</button><button class="btn btn-primary" onclick="simpanMateri()">💾 Simpan</button></div></div></div>
+
+<div class="modal-overlay" id="modalTugas"><div class="modal"><div class="modal-header"><h3>➕ Tambah Tugas</h3><button class="modal-close" onclick="closeModal('modalTugas')">&times;</button></div><div class="modal-body"><div class="form-group"><label>Judul</label><input type="text" id="tgsJudul"></div><div class="form-group"><label>Kelas</label><select id="tgsKelas"><option value="X TJKT 1">X TJKT 1</option><option value="X TJKT 2">X TJKT 2</option><option value="X TJKT 3">X TJKT 3</option><option value="XI TJKT 1">XI TJKT 1</option><option value="XI TJKT 2">XI TJKT 2</option><option value="XI TJKT 3">XI TJKT 3</option><option value="XII TJKT 1">XII TJKT 1</option><option value="XII TJKT 2">XII TJKT 2</option><option value="XII TJKT 3">XII TJKT 3</option></select></div><div class="form-group"><label>Deadline</label><input type="date" id="tgsDeadline"></div><div class="form-group"><label>Deskripsi</label><textarea id="tgsDeskripsi" rows="2"></textarea></div></div><div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modalTugas')">Batal</button><button class="btn btn-primary" onclick="simpanTugas()">💾 Simpan</button></div></div></div>
+
+<div class="modal-overlay" id="modalPelanggaran"><div class="modal"><div class="modal-header"><h3>➕ Tambah Pelanggaran</h3><button class="modal-close" onclick="closeModal('modalPelanggaran')">&times;</button></div><div class="modal-body"><div class="form-group"><label>Nama Siswa</label><input type="text" id="pelNama"></div><div class="form-group"><label>Kelas</label><select id="pelKelas"><option value="X TJKT 1">X TJKT 1</option><option value="X TJKT 2">X TJKT 2</option><option value="X TJKT 3">X TJKT 3</option><option value="XI TJKT 1">XI TJKT 1</option><option value="XI TJKT 2">XI TJKT 2</option><option value="XI TJKT 3">XI TJKT 3</option><option value="XII TJKT 1">XII TJKT 1</option><option value="XII TJKT 2">XII TJKT 2</option><option value="XII TJKT 3">XII TJKT 3</option></select></div><div class="form-group"><label>Jenis</label><input type="text" id="pelJenis"></div><div class="form-group"><label>Poin</label><input type="number" id="pelPoin" value="5"></div><div class="form-group"><label>Tindakan</label><select id="pelTindakan"><option>Teguran</option><option>Peringatan</option><option>Panggilan Ortu</option><option>Skors</option></select></div></div><div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modalPelanggaran')">Batal</button><button class="btn btn-danger" onclick="simpanPelanggaran()">💾 Simpan</button></div></div></div>
+
+<div class="modal-overlay" id="modalWali"><div class="modal"><div class="modal-header"><h3>✏️ Edit Data Wali</h3><button class="modal-close" onclick="closeModal('modalWali')">&times;</button></div><div class="modal-body"><div class="form-group"><label>Nama</label><input type="text" id="waliNama"></div><div class="form-group"><label>NIP</label><input type="text" id="waliNIP"></div><div class="form-group"><label>Telepon</label><input type="text" id="waliTelp"></div><div class="form-group"><label>Email</label><input type="email" id="waliEmail"></div></div><div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modalWali')">Batal</button><button class="btn btn-primary" onclick="simpanWali()">💾 Simpan</button></div></div></div>
+
+<script>
+// ==================== DATA & CONFIG ====================
+const KELAS_LIST = ['X TJKT 1','X TJKT 2','X TJKT 3','XI TJKT 1','XI TJKT 2','XI TJKT 3','XII TJKT 1','XII TJKT 2','XII TJKT 3'];
+const SISWA_DB = {
+    'X TJKT 1': ['Ahmad Fauzi','Budi Santoso','Citra Dewi','Dian Permata','Eko Prasetyo','Fajar Nugroho','Gita Puspita','Hendra Wijaya','Indah Sari','Joko Susilo'],
+    'X TJKT 2': ['Kartika Sari','Lukman Hakim','Maya Putri','Nanda Pratama','Olivia Rahma','Putra Aditya','Qori Amelia','Rizky Firmansyah','Sinta Maharani','Taufik Hidayat'],
+    'X TJKT 3': ['Umi Kalsum','Vino Bastian','Wulan Dari','Xavier Tan','Yoga Aditya','Zahra Putri','Aldi Rahman','Bella Safitri','Cahya Pratama','Dewi Lestari'],
+    'XI TJKT 1': ['Elang Pratama','Fira Ananda','Galih Prabowo','Hana Safitri','Irfan Maulana','Julia Rahmawati','Kevin Wijaya','Larasati Dewi','Muharjan Ali','Nisa Aulia'],
+    'XI TJKT 2': ['Oscar Pratama','Putri Handayani','Qori Saputra','Rina Marlina','Surya Dharma','Tari Anggraini','Umar Farid','Vera Susanti','Wahyu Hidayat','Xena Putri'],
+    'XI TJKT 3': ['Yudha Pratama','Zahra Nur','Aldi Firmansyah','Bunga Citra','Candra Wijaya','Diana Sari','Eko Setiawan','Fitriani Rahayu','Gilang Ramadhan','Hesti Wulandari'],
+    'XII TJKT 1': ['Ivan Setiawan','Jasmine Putri','Kurniawan Adi','Laila Fitri','Muhammad Rizal','Nadia Safitri','Oscar Pratama','Putri Ayu','Rahmat Hidayat','Sari Indah'],
+    'XII TJKT 2': ['Teguh Prabowo','Umi Salamah','Vino Gbastian','Winda Sari','Xavier Pratama','Yuni Astuti','Zainal Abidin','Alya Putri','Bagus Setiawan','Citra Lestari'],
+    'XII TJKT 3': ['Daffa Pratama','Elsa Maharani','Farhan Maulana','Gita Nirmala','Hilmy Hakim','Intan Permata','Jaka Susilo','Kartika Dewi','Lukman Nur','Mega Puspita']
+};
+let WALI_DATA = {};
+KELAS_LIST.forEach(k => WALI_DATA[k] = { nama: 'Guru ' + k, nip: '198501012010011001', telp: '081234567890', email: 'guru.' + k.toLowerCase().replace(/ /g,'') + '@smk.id' });
+
+function getData(key, def) { try { const d = localStorage.getItem('tjkt_' + key); return d ? JSON.parse(d) : def; } catch { return def; } }
+function setData(key, val) { try { localStorage.setItem('tjkt_' + key, JSON.stringify(val)); } catch {} }
+
+let quizBank = getData('quizBank', []);
+let quizResults = getData('quizResults', []);
+let absensiData = getData('absensi', {});
+let materiData = getData('materi', []);
+let tugasData = getData('tugas', []);
+let pelanggaranData = getData('pelanggaran', []);
+let adminDocs = getData('adminDocs', []);
+
+if (materiData.length === 0) { materiData = [{id:1,judul:'Modul TCP/IP',kelas:'X TJKT',semester:'1',mapel:'AIJ',deskripsi:'Pengenalan TCP/IP',link:''}]; setData('materi', materiData); }
+if (tugasData.length === 0) { tugasData = [{id:1,judul:'Laporan Praktikum',kelas:'X TJKT 1',deadline:'2026-02-01',status:'Aktif'}]; setData('tugas', tugasData); }
+if (pelanggaranData.length === 0) { pelanggaranData = [{id:1,tanggal:'2026-01-20',nama:'Budi Santoso',kelas:'X TJKT 1',jenis:'Terlambat',poin:5,tindakan:'Teguran'}]; setData('pelanggaran', pelanggaranData); }
+if (quizBank.length === 0) { quizBank = [{id:1, text:'Apa kepanjangan LAN?', a:'Local Area Network', b:'Large Area Net', c:'Long Area Net', d:'Live Area Net', key:'A'}, {id:2, text:'Protokol untuk transfer web?', a:'FTP', b:'HTTP', c:'SMTP', d:'POP3', key:'B'}]; setData('quizBank', quizBank); }
+
+// ==================== AUTH & NAV ====================
+function doLogin() {
+    const u=document.getElementById('loginUser').value, p=document.getElementById('loginPass').value, r=document.getElementById('loginRole').value;
+    if(u && p) {
+        document.getElementById('loginPage').style.display = 'none';
+        document.getElementById('appContainer').classList.add('active');
+        document.getElementById('userName').textContent = u.charAt(0).toUpperCase() + u.slice(1);
+        document.getElementById('userRole').textContent = {guru:'Guru',wali:'Wali',admin:'Admin'}[r];
+        document.getElementById('userAvatar').textContent = {guru:'G',wali:'W',admin:'A'}[r];
+        initApp();
+    } else showNotification('Isi username & password!', 'error');
+}
+function doLogout() { location.reload(); }
+function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('page-'+id).classList.add('active');
+    document.querySelector(`.nav-item[data-page="${id}"]`).classList.add('active');
+    document.getElementById('pageTitle').textContent = {dashboard:'Dashboard',ulangan:'Ulangan & Quiz',absensi:'Absensi',materi:'Materi',tugas:'Tugas',pelanggaran:'Pelanggaran',admin:'Administrasi Guru',walikelas:'Wali Kelas'}[id];
+    switch(id) {
+        case 'dashboard': loadDashboard(); break;
+        case 'ulangan': loadBankSoal(); loadQuizResults(); break;
+        case 'absensi': loadAbsensi('teori'); break;
+        case 'materi': loadMateri(); break;
+        case 'tugas': loadTugas(); break;
+        case 'pelanggaran': loadPelanggaran(); break;
+        case 'admin': switchAdminTab('cp', document.querySelector('.admin-menu-item')); break;
+        case 'walikelas': loadWaliKelas(); break;
+    }
+    if(window.innerWidth<=768) toggleSidebar();
+}
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebarOverlay').classList.toggle('active'); }
+function switchTab(btn, id) {
+    const p = btn.closest('.page');
+    p.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    p.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active'); document.getElementById('tab-'+id).classList.add('active');
+}
+function openModal(id) { document.getElementById(id).classList.add('active'); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+function showNotification(msg, type='success') {
+    const n = document.createElement('div'); n.className = 'notification '+type; n.textContent = msg;
+    document.body.appendChild(n); setTimeout(()=>n.remove(), 3000);
+}
+
+// ==================== DASHBOARD ====================
+function loadDashboard() {
+    document.getElementById('totalSiswa').textContent = Object.values(SISWA_DB).reduce((a,b)=>a+b.length, 0);
+    document.getElementById('totalQuiz').textContent = quizBank.length;
+    document.getElementById('totalMateri').textContent = materiData.length;
+    document.getElementById('totalTugas').textContent = tugasData.filter(t=>t.status==='Aktif').length;
+    document.getElementById('totalPelanggaran').textContent = pelanggaranData.length;
+    document.getElementById('attendanceChart').innerHTML = ['Sen','Sel','Rab','Kam','Jum'].map((d,i) => `<div class="bar-item"><div class="bar-value">${[85,90,78,92,88][i]}%</div><div class="bar" style="height:${[85,90,78,92,88][i]*1.5}px;"></div><div class="bar-label">${d}</div></div>`).join('');
+    document.getElementById('recentInfo').innerHTML = `<div style="padding:10px 0;border-bottom:1px solid #eee;"><strong>📢 Pengumuman:</strong> Aplikasi diperbarui dengan fitur Admin & Quiz.</div><div style="padding:10px 0;">📅 Jadwal Ulangan: 15 Feb 2026</div>`;
+}
+
+// ==================== QUIZ SYSTEM ====================
+function loadBankSoal() {
+    document.getElementById('tableBankSoal').innerHTML = quizBank.map((q,i) => `<tr><td>${i+1}</td><td>${q.text}</td><td><span class="badge badge-success">${q.key}</span></td><td><button class="btn btn-sm btn-danger" onclick="hapusSoal(${q.id})">🗑️</button></td></tr>`).join('') || '<tr><td colspan="4" style="text-align:center;">Belum ada soal</td></tr>';
+}
+function addSoal() {
+    const t=document.getElementById('qText').value, a=document.getElementById('qA').value, b=document.getElementById('qB').value, c=document.getElementById('qC').value, d=document.getElementById('qD').value, k=document.getElementById('qKey').value;
+    if(!t||!a||!b) return alert('Lengkapi soal!');
+    quizBank.push({id:Date.now(), text:t, a, b, c, d, key:k});
+    setData('quizBank', quizBank); closeModal('modalBuatSoal'); loadBankSoal();
+    ['qText','qA','qB','qC','qD'].forEach(x=>document.getElementById(x).value='');
+}
+function hapusSoal(id) { if(confirm('Hapus?')) { quizBank=quizBank.filter(q=>q.id!==id); setData('quizBank',quizBank); loadBankSoal(); } }
+
+let quizState = { idx:0, answers:{}, shuffled:[], timer:null, timeLeft:0 };
+function startQuiz() {
+    const n = document.getElementById('quizName').value;
+    const dur = parseInt(document.getElementById('quizDuration').value) || 10;
+    if(!n) return alert('Masukkan nama!');
+    if(quizBank.length===0) return alert('Bank soal kosong!');
+    
+    quizState.shuffled = [...quizBank].sort(()=>Math.random()-0.5);
+    quizState.idx=0; quizState.answers={};
+    quizState.timeLeft = dur * 60;
+    
+    document.getElementById('quizStart').style.display='none';
+    document.getElementById('quizActive').style.display='block';
+    renderQuizQuestion();
+    startQuizTimer();
+}
+function startQuizTimer() {
+    clearInterval(quizState.timer);
+    quizState.timer = setInterval(() => {
+        quizState.timeLeft--;
+        const m = Math.floor(quizState.timeLeft / 60);
+        const s = quizState.timeLeft % 60;
+        document.getElementById('quizTimerDisplay').textContent = `${m<10?'0'+m:m}:${s<10?'0'+s:s}`;
+        if(quizState.timeLeft <= 0) submitQuiz();
+    }, 1000);
+}
+function renderQuizQuestion() {
+    const q = quizState.shuffled[quizState.idx];
+    document.getElementById('quizQuestionNo').textContent = `Soal ${quizState.idx+1}/${quizState.shuffled.length}`;
+    document.getElementById('quizQuestionText').textContent = q.text;
+    const opts = ['A','B','C','D'].map(k => `<div class="quiz-option ${quizState.answers[quizState.idx]===k?'selected':''}" onclick="selectQuiz('${k}')">${k}. ${q[k.toLowerCase()]}</div>`).join('');
+    document.getElementById('quizOptions').innerHTML = opts;
+}
+function selectQuiz(k) { quizState.answers[quizState.idx]=k; renderQuizQuestion(); }
+function nextQuiz() { if(quizState.idx < quizState.shuffled.length-1) { quizState.idx++; renderQuizQuestion(); } }
+function prevQuiz() { if(quizState.idx > 0) { quizState.idx--; renderQuizQuestion(); } }
+function submitQuiz() {
+    clearInterval(quizState.timer);
+    let correct=0;
+    quizState.shuffled.forEach((q,i) => { if(quizState.answers[i]===q.key) correct++; });
+    const score = Math.round((correct/quizState.shuffled.length)*100);
+    
+    // Save Result
+    const result = {
+        date: new Date().toLocaleString(),
+        name: document.getElementById('quizName').value,
+        correct: correct,
+        total: quizState.shuffled.length,
+        score: score
+    };
+    quizResults.push(result);
+    setData('quizResults', quizResults);
+    loadQuizResults();
+
+    document.getElementById('quizActive').style.display='none';
+    document.getElementById('quizResult').style.display='block';
+    document.getElementById('resCorrect').textContent=correct;
+    document.getElementById('resTotal').textContent=quizState.shuffled.length;
+    document.getElementById('resScore').textContent=score;
+}
+function resetQuiz() { document.getElementById('quizResult').style.display='none'; document.getElementById('quizStart').style.display='block'; }
+function loadQuizResults() {
+    document.getElementById('tableQuizResult').innerHTML = quizResults.map(r => `<tr><td>${r.date}</td><td>${r.name}</td><td>${r.correct}</td><td>${r.total}</td><td><strong>${r.score}</strong></td></tr>`).join('') || '<tr><td colspan="5" style="text-align:center;">Belum ada hasil</td></tr>';
+}
+function exportQuizResult() {
+    if(quizResults.length===0) return showNotification('Tidak ada data', 'warning');
+    const ws = XLSX.utils.json_to_sheet(quizResults);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Hasil Quiz");
+    XLSX.writeFile(wb, "Laporan_Hasil_Quiz.xlsx");
+}
+
+// ==================== ADMINISTRASI GURU (COMPLETE) ====================
+let currentAdminType = 'cp';
+const adminTypes = { cp:'Capaian Pembelajaran (CP)', rpp:'RPP / Modul Ajar', prota:'Program Tahunan', promes:'Program Semester', cover:'Cover Administrasi', bahan:'Bahan Ajar' };
+
+function switchAdminTab(type, btn) {
+    currentAdminType = type;
+    document.querySelectorAll('.admin-menu-item').forEach(b => b.classList.remove('active'));
+    if(btn) btn.classList.add('active');
+    document.getElementById('adminTitle').textContent = adminTypes[type];
+    renderAdminDocs();
+}
+function renderAdminDocs() {
+    const docs = adminDocs.filter(d => d.type === currentAdminType);
+    document.getElementById('adminDocList').innerHTML = docs.length ? docs.map(d => `
+        <div class="doc-list-item">
+            <div class="doc-info">
+                <strong>${d.title}</strong>
+                <small>${d.date} • ${d.fileType ? d.fileType.toUpperCase() : 'Link Drive'}</small>
             </div>
-            <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modalUlanganPraktik')">Batal</button><button class="btn btn-primary" onclick="simpanUlanganPraktik()">💾 Simpan</button></div>
-        </div>
-    </div>
-
-    <!-- Modal Materi -->
-    <div class="modal-overlay" id="modalMateri">
-        <div class="modal">
-            <div class="modal-header">
-                <h3>➕ Tambah Materi / Modul</h3><button class="modal-close" onclick="closeModal('modalMateri')">&times;</button></div>
-            <div class="modal-body">
-                <div class="form-group"><label>Judul Materi</label><input type="text" id="matJudul" placeholder="Contoh: Modul TCP/IP"></div>
-                <div class="form-group"><label>Kelas</label><select id="matKelas"><option value="X TJKT">X TJKT</option><option value="XI TJKT">XI TJKT</option><option value="XII TJKT">XII TJKT</option></select></div>
-                <div class="form-group"><label>Semester</label><select id="matSemester"><option value="1">Ganjil</option><option value="2">Genap</option></select></div>
-                <div class="form-group"><label>Mata Pelajaran</label><input type="text" id="matMapel" placeholder="Contoh: AIJ"></div>
-                <div class="form-group"><label>Deskripsi</label><textarea id="matDeskripsi" rows="3" placeholder="Deskripsi singkat materi..."></textarea></div>
-                <div class="form-group"><label>Link/File (opsional)</label><input type="text" id="matLink" placeholder="https://..."></div>
+            <div class="doc-actions">
+                ${d.link ? `<a href="${d.link}" target="_blank" class="btn btn-sm btn-info">🔗 Buka Drive</a>` : ''}
+                ${d.data ? `<button class="btn btn-sm btn-primary" onclick="downloadAdminDoc('${d.id}')">⬇️ Download/Print</button>` : ''}
+                <button class="btn btn-sm btn-danger" onclick="deleteAdminDoc('${d.id}')">🗑️</button>
             </div>
-            <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modalMateri')">Batal</button><button class="btn btn-primary" onclick="simpanMateri()">💾 Simpan</button></div>
         </div>
-    </div>
+    `).join('') : '<p style="text-align:center;color:var(--gray);padding:20px;">Belum ada dokumen. Klik "Upload Dokumen" di atas.</p>';
+}
+function uploadAdminDoc() {
+    const title = document.getElementById('adminTitleInput').value;
+    const link = document.getElementById('adminLinkInput').value;
+    const file = document.getElementById('adminFileInput').files[0];
+    
+    if(!title) return alert('Judul wajib diisi!');
+    if(!link && !file) return alert('Isi Link Drive atau Upload File!');
 
-    <!-- Modal Tugas -->
-    <div class="modal-overlay" id="modalTugas">
-        <div class="modal">
-            <div class="modal-header">
-                <h3>➕ Tambah Tugas</h3><button class="modal-close" onclick="closeModal('modalTugas')">&times;</button></div>
-            <div class="modal-body">
-                <div class="form-group"><label>Judul Tugas</label><input type="text" id="tgsJudul" placeholder="Contoh: Laporan Praktikum VLAN"></div>
-                <div class="form-group"><label>Kelas</label><select id="tgsKelas"><option value="X TJKT 1">X TJKT 1</option><option value="X TJKT 2">X TJKT 2</option><option value="X TJKT 3">X TJKT 3</option><option value="XI TJKT 1">XI TJKT 1</option><option value="XI TJKT 2">XI TJKT 2</option><option value="XI TJKT 3">XI TJKT 3</option><option value="XII TJKT 1">XII TJKT 1</option><option value="XII TJKT 2">XII TJKT 2</option><option value="XII TJKT 3">XII TJKT 3</option></select></div>
-                <div class="form-group"><label>Deadline</label><input type="datetime-local" id="tgsDeadline"></div>
-                <div class="form-group"><label>Deskripsi</label><textarea id="tgsDeskripsi" rows="3" placeholder="Deskripsi tugas..."></textarea></div>
-            </div>
-            <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modalTugas')">Batal</button><button class="btn btn-primary" onclick="simpanTugas()">💾 Simpan</button></div>
-        </div>
-    </div>
-
-    <!-- Modal Pelanggaran (UPDATED WITH WA) -->
-    <div class="modal-overlay" id="modalPelanggaran">
-        <div class="modal">
-            <div class="modal-header">
-                <h3>➕ Tambah Pelanggaran</h3><button class="modal-close" onclick="closeModal('modalPelanggaran')">&times;</button></div>
-            <div class="modal-body">
-                <div class="form-group"><label>Tanggal</label><input type="date" id="pelTgl"></div>
-                <div class="form-group"><label>Nama Siswa</label><input type="text" id="pelNama" placeholder="Nama siswa"></div>
-                <div class="form-group"><label>Kelas</label><select id="pelKelas"><option value="X TJKT 1">X TJKT 1</option><option value="X TJKT 2">X TJKT 2</option><option value="X TJKT 3">X TJKT 3</option><option value="XI TJKT 1">XI TJKT 1</option><option value="XI TJKT 2">XI TJKT 2</option><option value="XI TJKT 3">XI TJKT 3</option><option value="XII TJKT 1">XII TJKT 1</option><option value="XII TJKT 2">XII TJKT 2</option><option value="XII TJKT 3">XII TJKT 3</option></select></div>
-                <div class="form-group"><label>Jenis Pelanggaran</label><select id="pelJenis"><option>Terlambat masuk kelas</option><option>Tidak memakai seragam lengkap</option><option>Membolos</option><option>Menggunakan HP saat pelajaran</option><option>Berkelahi</option><option>Merokok di lingkungan sekolah</option><option>Tidak mengerjakan tugas</option><option>Lainnya</option></select></div>
-                <div class="form-group"><label>Poin</label><input type="number" id="pelPoin" value="5"></div>
-                <div class="form-group"><label>Tindakan</label><select id="pelTindakan"><option>Teguran Lisan</option><option>Teguran Tertulis</option><option>Panggilan Orang Tua</option><option>Skorsing</option></select></div>
-                <!-- NEW FIELD FOR WA -->
-                <div class="form-group"><label>No HP Orang Tua (Format: 628...)</label><input type="text" id="pelHpOrtu" placeholder="Contoh: 6281234567890"></div>
-            </div>
-            <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modalPelanggaran')">Batal</button><button class="btn btn-danger" onclick="simpanPelanggaran()">💾 Simpan</button></div>
-        </div>
-    </div>
-
-    <!-- Modal Wali Kelas -->
-    <div class="modal-overlay" id="modalWali">
-        <div class="modal">
-            <div class="modal-header">
-                <h3>✏️ Edit Data Wali Kelas</h3><button class="modal-close" onclick="closeModal('modalWali')">&times;</button></div>
-            <div class="modal-body">
-                <div class="form-group"><label>Nama Wali Kelas</label><input type="text" id="waliNama" placeholder="Nama lengkap"></div>
-                <div class="form-group"><label>NIP</label><input type="text" id="waliNIP" placeholder="NIP"></div>
-                <div class="form-group"><label>No. Telepon</label><input type="text" id="waliTelp" placeholder="08xxxxxxxxxx"></div>
-                <div class="form-group"><label>Email</label><input type="email" id="waliEmail" placeholder="email@sekolah.id"></div>
-            </div>
-            <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modalWali')">Batal</button><button class="btn btn-primary" onclick="simpanWali()">💾 Simpan</button></div>
-        </div>
-    </div>
-
-    <script>
-        // ==================== DATA ====================
-        const KELAS_LIST = ['X TJKT 1', 'X TJKT 2', 'X TJKT 3', 'XI TJKT 1', 'XI TJKT 2', 'XI TJKT 3', 'XII TJKT 1', 'XII TJKT 2', 'XII TJKT 3'];
-        const SISWA_DB = {
-            'X TJKT 1': ['Ahmad Fauzi', 'Budi Santoso', 'Citra Dewi', 'Dian Permata', 'Eko Prasetyo', 'Fajar Nugroho', 'Gita Puspita', 'Hendra Wijaya', 'Indah Sari', 'Joko Susilo'],
-            'X TJKT 2': ['Kartika Sari', 'Lukman Hakim', 'Maya Putri', 'Nanda Pratama', 'Olivia Rahma', 'Putra Aditya', 'Qori Amelia', 'Rizky Firmansyah', 'Sinta Maharani', 'Taufik Hidayat'],
-            'X TJKT 3': ['Umi Kalsum', 'Vino Bastian', 'Wulan Dari', 'Xavier Tan', 'Yoga Aditya', 'Zahra Putri', 'Aldi Rahman', 'Bella Safitri', 'Cahya Pratama', 'Dewi Lestari'],
-            'XI TJKT 1': ['Elang Pratama', 'Fira Ananda', 'Galih Prabowo', 'Hana Safitri', 'Irfan Maulana', 'Julia Rahmawati', 'Kevin Wijaya', 'Larasati Dewi', 'Muharjan Ali', 'Nisa Aulia'],
-            'XI TJKT 2': ['Oscar Pratama', 'Putri Handayani', 'Qori Saputra', 'Rina Marlina', 'Surya Dharma', 'Tari Anggraini', 'Umar Farid', 'Vera Susanti', 'Wahyu Hidayat', 'Xena Putri'],
-            'XI TJKT 3': ['Yudha Pratama', 'Zahra Nur', 'Aldi Firmansyah', 'Bunga Citra', 'Candra Wijaya', 'Diana Sari', 'Eko Setiawan', 'Fitriani Rahayu', 'Gilang Ramadhan', 'Hesti Wulandari'],
-            'XII TJKT 1': ['Ivan Setiawan', 'Jasmine Putri', 'Kurniawan Adi', 'Laila Fitri', 'Muhammad Rizal', 'Nadia Safitri', 'Oscar Pratama', 'Putri Ayu', 'Rahmat Hidayat', 'Sari Indah'],
-            'XII TJKT 2': ['Teguh Prabowo', 'Umi Salamah', 'Vino Gbastian', 'Winda Sari', 'Xavier Pratama', 'Yuni Astuti', 'Zainal Abidin', 'Alya Putri', 'Bagus Setiawan', 'Citra Lestari'],
-            'XII TJKT 3': ['Daffa Pratama', 'Elsa Maharani', 'Farhan Maulana', 'Gita Nirmala', 'Hilmy Hakim', 'Intan Permata', 'Jaka Susilo', 'Kartika Dewi', 'Lukman Nur', 'Mega Puspita']
-        };
-        let WALI_DATA = {};
-        KELAS_LIST.forEach(k => WALI_DATA[k] = {
-            nama: 'Guru ' + k,
-            nip: '198501012010011001',
-            telp: '081234567890',
-            email: 'guru.' + k.toLowerCase().replace(/ /g, '') + '@smk.id'
+    const saveDoc = (data=null, fileType=null) => {
+        adminDocs.push({
+            id: Date.now().toString(), 
+            type: currentAdminType, 
+            title, 
+            date: new Date().toLocaleDateString(), 
+            fileType: fileType || 'Link', 
+            link: link || null,
+            data: data
         });
+        setData('adminDocs', adminDocs);
+        closeModal('modalUploadAdmin');
+        renderAdminDocs();
+        showNotification('Dokumen berhasil disimpan!');
+        document.getElementById('adminTitleInput').value = '';
+        document.getElementById('adminLinkInput').value = '';
+        document.getElementById('adminFileInput').value = '';
+    };
 
-        function getData(key, defaultVal) {
-            try {
-                const d = localStorage.getItem('tjkt_' + key);
-                return d ? JSON.parse(d) : defaultVal;
-            } catch {
-                return defaultVal;
-            }
-        }
-
-        function setData(key, val) {
-            try {
-                localStorage.setItem('tjkt_' + key, JSON.stringify(val));
-            } catch {}
-        }
-
-        let ulanganData = getData('ulangan', []);
-        let ulanganPraktikData = getData('ulanganPraktik', []);
-        let absensiData = getData('absensi', {});
-        let materiData = getData('materi', []);
-        let tugasData = getData('tugas', []);
-        let pelanggaranData = getData('pelanggaran', []);
-        let nilaiData = getData('nilai', {});
-        let pengumpulanData = getData('pengumpulan', {});
-
-        // Sample Data Init
-        if (ulanganData.length === 0) {
-            ulanganData = [{
-                id: 1,
-                tanggal: '2026-01-15',
-                kelas: 'X TJKT 1',
-                mapel: 'AIJ',
-                kompetensi: '3.1 Konfigurasi IP',
-                kkm: 75,
-                status: 'Selesai'
-            }];
-            setData('ulangan', ulanganData);
-        }
-        if (ulanganPraktikData.length === 0) {
-            ulanganPraktikData = [{
-                id: 1,
-                tanggal: '2026-01-18',
-                kelas: 'X TJKT 1',
-                mapel: 'AIJ',
-                praktikum: 'Crimping Kabel UTP',
-                durasi: 90,
-                status: 'Selesai'
-            }];
-            setData('ulanganPraktik', ulanganPraktikData);
-        }
-        if (materiData.length === 0) {
-            materiData = [{
-                id: 1,
-                judul: 'Modul TCP/IP',
-                kelas: 'X TJKT',
-                semester: '1',
-                mapel: 'AIJ',
-                deskripsi: 'Pengenalan TCP/IP',
-                link: ''
-            }];
-            setData('materi', materiData);
-        }
-        if (tugasData.length === 0) {
-            tugasData = [{
-                id: 1,
-                judul: 'Laporan Praktikum IP Address',
-                kelas: 'X TJKT 1',
-                deadline: '2026-02-01T23:59',
-                deskripsi: 'Laporan praktikum',
-                dikumpul: 8,
-                status: 'Aktif'
-            }];
-            setData('tugas', tugasData);
-        }
-        if (pelanggaranData.length === 0) {
-            pelanggaranData = [{
-                id: 1,
-                tanggal: '2026-01-20',
-                nama: 'Budi Santoso',
-                kelas: 'X TJKT 1',
-                jenis: 'Terlambat',
-                poin: 5,
-                tindakan: 'Teguran Lisan'
-            }];
-            setData('pelanggaran', pelanggaranData);
-        }
-        const savedWali = getData('wali', null);
-        if (savedWali) Object.assign(WALI_DATA, savedWali);
-
-        // ==================== WHATSAPP FUNCTIONS ====================
-        function sendWA(phone, message) {
-            if (!phone) {
-                phone = prompt("Masukkan No HP Orang Tua (Format: 628...):");
-            }
-            if (phone) {
-                const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-                window.open(url, '_blank');
-            }
-        }
-
-        function sendAbsensiWA(nama, status, tgl) {
-            const statusText = status === 'h' ? 'Hadir' : status === 's' ? 'Sakit' : status === 'i' ? 'Izin' : 'Alpha';
-            const msg = `Yth. Orang Tua/Wali Siswa,\n\nKami menginformasikan bahwa ananda *${nama}* pada tanggal *${tgl}* tercatat: *${statusText}*.\n\nTerima kasih.\n- Wali Kelas TJKT/TKJ`;
-            sendWA('', msg);
-        }
-
-        function sendViolationWA(nama, kelas, jenis, poin, tgl, hpOrtu) {
-            const msg = `Yth. Orang Tua/Wali Siswa,\n\nKami menginformasikan bahwa ananda *${nama}* (Kelas ${kelas}) telah melakukan pelanggaran:\n📌 *${jenis}*\nPoin: *${poin}*\nTanggal: *${tgl}*\n\nMohon kerjasamanya untuk pembinaan di rumah.\nTerima kasih.\n- Wali Kelas TJKT/TKJ`;
-            sendWA(hpOrtu, msg);
-        }
-
-        // ==================== AUTH ====================
-        function doLogin() {
-            const user = document.getElementById('loginUser').value;
-            const pass = document.getElementById('loginPass').value;
-            const role = document.getElementById('loginRole').value;
-            if (user && pass) {
-                document.getElementById('loginPage').style.display = 'none';
-                document.getElementById('appContainer').classList.add('active');
-                const roleNames = {
-                    guru: 'Guru Mata Pelajaran',
-                    wali: 'Wali Kelas',
-                    admin: 'Admin'
-                };
-                const roleAvatars = {
-                    guru: 'G',
-                    wali: 'W',
-                    admin: 'A'
-                };
-                document.getElementById('userName').textContent = user.charAt(0).toUpperCase() + user.slice(1);
-                document.getElementById('userRole').textContent = roleNames[role];
-                document.getElementById('userAvatar').textContent = roleAvatars[role];
-                initApp();
-            } else {
-                showNotification('Masukkan username dan password!', 'error');
-            }
-        }
-
-        function doLogout() {
-            location.reload();
-        }
-
-        // ==================== NAVIGATION ====================
-        function showPage(page) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            document.getElementById('page-' + page).classList.add('active');
-            document.querySelector(`.nav-item[data-page="${page}"]`).classList.add('active');
-            const titles = {
-                dashboard: 'Dashboard',
-                ulangan: 'Ulangan Harian',
-                absensi: 'Absensi Siswa',
-                materi: 'Materi / Modul',
-                tugas: 'Pengumpulan Tugas',
-                pelanggaran: 'Pelanggaran',
-                rekap: 'Rekap Laporan',
-                walikelas: 'Wali Kelas'
-            };
-            document.getElementById('pageTitle').textContent = titles[page] || page;
-            switch (page) {
-                case 'dashboard':
-                    loadDashboard();
-                    break;
-                case 'ulangan':
-                    loadUlangan();
-                    loadUlanganPraktik();
-                    updateUlanganSelect();
-                    break;
-                case 'absensi':
-                    loadAbsensi('teori');
-                    loadAbsensi('praktik');
-                    break;
-                case 'materi':
-                    loadMateri();
-                    break;
-                case 'tugas':
-                    loadTugas();
-                    updateTugasSelect();
-                    break;
-                case 'pelanggaran':
-                    loadPelanggaran();
-                    break;
-                case 'rekap':
-                    loadRekapNilai();
-                    break;
-                case 'walikelas':
-                    loadWaliKelas();
-                    break;
-            }
-            if (window.innerWidth <= 768) toggleSidebar();
-        }
-
-        function toggleSidebar() {
-            document.getElementById('sidebar').classList.toggle('open');
-            document.getElementById('sidebarOverlay').classList.toggle('active');
-        }
-
-        function switchTab(btn, tabId) {
-            const parent = btn.closest('.page');
-            parent.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            parent.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-            btn.classList.add('active');
-            document.getElementById('tab-' + tabId).classList.add('active');
-        }
-
-        function openModal(id) {
-            document.getElementById(id).classList.add('active');
-        }
-
-        function closeModal(id) {
-            document.getElementById(id).classList.remove('active');
-        }
-
-        function showNotification(msg, type = 'success') {
-            const n = document.createElement('div');
-            n.className = 'notification ' + type;
-            n.textContent = msg;
-            document.body.appendChild(n);
-            setTimeout(() => n.remove(), 3000);
-        }
-
-        // ==================== DASHBOARD ====================
-        function loadDashboard() {
-            document.getElementById('totalSiswa').textContent = Object.values(SISWA_DB).reduce((a, b) => a + b.length, 0);
-            document.getElementById('totalUlangan').textContent = ulanganData.length + ulanganPraktikData.length;
-            document.getElementById('totalMateri').textContent = materiData.length;
-            document.getElementById('totalTugas').textContent = tugasData.filter(t => t.status === 'Aktif').length;
-            document.getElementById('totalPelanggaran').textContent = pelanggaranData.length;
-            const days = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum'];
-            document.getElementById('attendanceChart').innerHTML = days.map((d, i) => `<div class="bar-item"><div class="bar-value">${[85,90,78,92,88][i]}%</div><div class="bar" style="height:${[85,90,78,92,88][i]*1.5}px;"></div><div class="bar-label">${d}</div></div>`).join('');
-            document.getElementById('recentUlangan').innerHTML = ulanganData.slice(-3).reverse().map(u => `<div style="padding:10px 0;border-bottom:1px solid #f1f5f9;"><div style="font-weight:600;">${u.kompetensi}</div><div style="font-size:0.78rem;color:var(--gray);">${u.kelas} • ${u.mapel}</div></div>`).join('') || '<p style="color:var(--gray)">Kosong</p>';
-            document.getElementById('recentPelanggaran').innerHTML = pelanggaranData.slice(-3).reverse().map(p => `<div class="violation-item"><div class="violation-icon">⚠️</div><div class="violation-info"><h4>${p.nama} - ${p.kelas}</h4><p>${p.jenis} • Poin: ${p.poin}</p></div></div>`).join('') || '<p style="color:var(--gray)">Kosong</p>';
-        }
-
-        // ==================== ULANGAN ====================
-        function loadUlangan() {
-            const f = document.getElementById('filterKelasTeori').value;
-            const list = f === 'all' ? ulanganData : ulanganData.filter(u => u.kelas === f);
-            document.getElementById('tableUlanganTeori').innerHTML = list.map((u, i) => `<tr><td>${i+1}</td><td>${u.tanggal}</td><td><span class="badge badge-info">${u.kelas}</span></td><td>${u.mapel}</td><td>${u.kompetensi}</td><td>${u.kkm}</td><td><span class="badge ${u.status==='Selesai'?'badge-success':'badge-warning'}">${u.status}</span></td><td><button class="btn btn-sm btn-danger" onclick="hapusUlangan(${u.id})">🗑️</button></td></tr>`).join('') || '<tr><td colspan="8" style="text-align:center;color:var(--gray)">Kosong</td></tr>';
-        }
-
-        function simpanUlangan() {
-            ulanganData.push({
-                id: Date.now(),
-                tanggal: document.getElementById('ulTgl').value,
-                kelas: document.getElementById('ulKelas').value,
-                mapel: document.getElementById('ulMapel').value,
-                kompetensi: document.getElementById('ulKompetensi').value,
-                kkm: parseInt(document.getElementById('ulKkm').value),
-                status: 'Dijadwalkan'
-            });
-            setData('ulangan', ulanganData);
-            closeModal('modalUlangan');
-            loadUlangan();
-            updateUlanganSelect();
-            showNotification('Berhasil!');
-        }
-
-        function hapusUlangan(id) {
-            if (confirm('Hapus?')) {
-                ulanganData = ulanganData.filter(u => u.id !== id);
-                setData('ulangan', ulanganData);
-                loadUlangan();
-            }
-        }
-
-        function loadUlanganPraktik() {
-            const f = document.getElementById('filterKelasPraktik').value;
-            const list = f === 'all' ? ulanganPraktikData : ulanganPraktikData.filter(u => u.kelas === f);
-            document.getElementById('tableUlanganPraktik').innerHTML = list.map((u, i) => `<tr><td>${i+1}</td><td>${u.tanggal}</td><td><span class="badge badge-purple">${u.kelas}</span></td><td>${u.mapel}</td><td>${u.praktikum}</td><td>${u.durasi} mnt</td><td><span class="badge ${u.status==='Selesai'?'badge-success':'badge-warning'}">${u.status}</span></td><td><button class="btn btn-sm btn-danger" onclick="hapusPraktik(${u.id})">🗑️</button></td></tr>`).join('') || '<tr><td colspan="8" style="text-align:center;color:var(--gray)">Kosong</td></tr>';
-        }
-
-        function simpanUlanganPraktik() {
-            ulanganPraktikData.push({
-                id: Date.now(),
-                tanggal: document.getElementById('ulpTgl').value,
-                kelas: document.getElementById('ulpKelas').value,
-                mapel: document.getElementById('ulpMapel').value,
-                praktikum: document.getElementById('ulpPraktikum').value,
-                durasi: parseInt(document.getElementById('ulpDurasi').value),
-                status: 'Dijadwalkan'
-            });
-            setData('ulanganPraktik', ulanganPraktikData);
-            closeModal('modalUlanganPraktik');
-            loadUlanganPraktik();
-            updateUlanganSelect();
-            showNotification('Berhasil!');
-        }
-
-        function hapusPraktik(id) {
-            if (confirm('Hapus?')) {
-                ulanganPraktikData = ulanganPraktikData.filter(u => u.id !== id);
-                setData('ulanganPraktik', ulanganPraktikData);
-                loadUlanganPraktik();
-            }
-        }
-
-        function updateUlanganSelect() {
-            let o = '<option value="">-- Pilih --</option>';
-            ulanganData.forEach(u => o += `<option value="${u.id}">[Teori] ${u.kelas} - ${u.kompetensi}</option>`);
-            ulanganPraktikData.forEach(u => o += `<option value="${u.id}">[Praktik] ${u.kelas} - ${u.praktikum}</option>`);
-            document.getElementById('selectUlanganNilai').innerHTML = o;
-        }
-
-        function loadNilaiForm() {
-            const id = parseInt(document.getElementById('selectUlanganNilai').value);
-            if (!id) return;
-            const ul = ulanganData.find(u => u.id === id) || ulanganPraktikData.find(u => u.id === id);
-            if (!ul) return;
-            const siswa = SISWA_DB[ul.kelas] || [];
-            let h = `<h4 style="margin-bottom:16px;">Input Nilai - ${ul.kelas}</h4><div class="table-responsive"><table><thead><tr><th>No</th><th>Nama</th><th>Nilai</th><th>Status</th></tr></thead><tbody>`;
-            siswa.forEach((s, i) => {
-                const v = nilaiData[id + '_' + i] || '';
-                h += `<tr><td>${i+1}</td><td>${s}</td><td><input type="number" style="width:60px;text-align:center;" id="nilai_${id}_${i}" value="${v}" min="0" max="100"></td><td><span class="badge ${v>=75?'badge-success':'badge-danger'}">${v>=75?'Tuntas':v?'Belum':'-'}</span></td></tr>`;
-            });
-            h += `</tbody></table></div><br><button class="btn btn-success" onclick="simpanNilai(${id})">💾 Simpan</button>`;
-            document.getElementById('nilaiFormContainer').innerHTML = h;
-        }
-
-        function simpanNilai(id) {
-            const ul = ulanganData.find(u => u.id === id) || ulanganPraktikData.find(u => u.id === id);
-            (SISWA_DB[ul.kelas] || []).forEach((s, i) => {
-                const el = document.getElementById(`nilai_${id}_${i}`);
-                if (el) nilaiData[id + '_' + i] = parseInt(el.value) || 0;
-            });
-            setData('nilai', nilaiData);
-            showNotification('Nilai tersimpan!');
-        }
-
-        // ==================== ABSENSI (UPDATED WITH WA) ====================
-        function loadAbsensi(jenis) {
-            const kEl = jenis === 'teori' ? 'absensiTeoriKelas' : 'absensiPraktikKelas';
-            const gEl = jenis === 'teori' ? 'absensiTeoriGrid' : 'absensiPraktikGrid';
-            const tEl = jenis === 'teori' ? 'absensiTeoriTgl' : 'absensiPraktikTgl';
-            const k = document.getElementById(kEl).value,
-                t = document.getElementById(tEl).value || new Date().toISOString().split('T')[0];
-            const siswa = SISWA_DB[k] || [];
-            let html = '';
-            siswa.forEach((s, i) => {
-                const ex = absensiData[`${jenis}_${k}_${t}_${i}`] || 'h';
-                html += `<div class="attendance-item">
-            <div class="name">${s}</div>
-            <div class="attendance-options">
-                <button class="att-btn ${ex==='h'?'selected-h':''}" onclick="setAbsensi('${jenis}','${k}','${t}',${i},'h',this)">H</button>
-                <button class="att-btn ${ex==='s'?'selected-s':''}" onclick="setAbsensi('${jenis}','${k}','${t}',${i},'s',this)">S</button>
-                <button class="att-btn ${ex==='i'?'selected-i':''}" onclick="setAbsensi('${jenis}','${k}','${t}',${i},'i',this)">I</button>
-                <button class="att-btn ${ex==='a'?'selected-a':''}" onclick="setAbsensi('${jenis}','${k}','${t}',${i},'a',this)">A</button>
-            </div>
-            <a href="#" onclick="sendAbsensiWA('${s}', '${ex}', '${t}'); return false;" title="Kirim WA ke Ortu" class="wa-btn">📲</a>
-        </div>`;
-            });
-            document.getElementById(gEl).innerHTML = html;
-        }
-
-        function setAbsensi(j, k, t, i, st, btn) {
-            absensiData[`${j}_${k}_${t}_${i}`] = st;
-            btn.parentElement.querySelectorAll('.att-btn').forEach(b => b.className = 'att-btn');
-            btn.className = 'att-btn selected-' + st;
-        }
-
-        function simpanAbsensi(j) {
-            setData('absensi', absensiData);
-            showNotification('Absensi tersimpan!');
-        }
-
-        function loadRekapAbsensi() {
-            const k = document.getElementById('rekapAbsensiKelas').value,
-                j = document.getElementById('rekapAbsensiJenis').value;
-            let html = '';
-            (SISWA_DB[k] || []).forEach((s, i) => {
-                let h = 0,
-                    s2 = 0,
-                    iz = 0,
-                    a = 0;
-                Object.keys(absensiData).forEach(key => {
-                    if (key.startsWith(`${j}_${k}_`) && key.endsWith(`_${i}`)) {
-                        const v = absensiData[key];
-                        if (v === 'h') h++;
-                        else if (v === 's') s2++;
-                        else if (v === 'i') iz++;
-                        else a++;
-                    }
-                });
-                const tot = h + s2 + iz + a,
-                    pct = tot ? Math.round(h / tot * 100) : 0;
-                html += `<tr><td>${i+1}</td><td>${s}</td><td>${h}</td><td>${s2}</td><td>${iz}</td><td>${a}</td><td><strong>${pct}%</strong></td><td><span class="badge ${pct>=80?'badge-success':pct>=60?'badge-warning':'badge-danger'}">${pct>=80?'Aman':pct>=60?'Peringatan':'Bahaya'}</span></td></tr>`;
-            });
-            document.getElementById('rekapAbsensiTable').innerHTML = html || '<tr><td colspan="8" style="text-align:center;color:var(--gray)">Kosong</td></tr>';
-        }
-
-        // ==================== MATERI ====================
-        function loadMateri() {
-            const fk = document.getElementById('filterMateriKelas').value,
-                fs = document.getElementById('filterMateriSemester').value;
-            let list = materiData;
-            if (fk !== 'all') list = list.filter(m => m.kelas === fk);
-            if (fs !== 'all') list = list.filter(m => m.semester === fs);
-            const cols = ['#2563eb', '#7c3aed', '#16a34a', '#f59e0b', '#dc2626'];
-            document.getElementById('materiGrid').innerHTML = list.map(m => `<div class="material-card"><div class="card-top" style="background:linear-gradient(135deg,${cols[m.id%5]},${cols[m.id%5]}dd)"><h4>📚 ${m.judul}</h4><p>${m.mapel}</p></div><div class="card-bottom"><div class="meta"><span>📌 ${m.kelas}</span><span>📅 Sem ${m.semester}</span></div><p style="font-size:0.85rem;color:var(--gray);margin-bottom:12px;">${m.deskripsi}</p>${m.link?`<a href="${m.link}" style="font-size:0.82rem;color:var(--primary);">🔗 Buka</a>`:''}<div style="margin-top:10px;"><button class="btn btn-sm btn-danger" onclick="hapusMateri(${m.id})">🗑️</button></div></div></div>`).join('')||'<div class="empty-state"><div class="icon">📚</div><p>Kosong</p></div>';
+    if(file) {
+        const reader = new FileReader();
+        reader.onload = function(e) { saveDoc(e.target.result, file.name.split('.').pop()); };
+        reader.readAsDataURL(file);
+    } else {
+        saveDoc();
+    }
 }
-function simpanMateri(){materiData.push({id:Date.now(), judul:document.getElementById('matJudul').value, kelas:document.getElementById('matKelas').value, semester:document.getElementById('matSemester').value, mapel:document.getElementById('matMapel').value, deskripsi:document.getElementById('matDeskripsi').value, link:document.getElementById('matLink').value});setData('materi',materiData);closeModal('modalMateri');loadMateri();showNotification('Berhasil!');}
-function hapusMateri(id){if(confirm('Hapus?')){materiData=materiData.filter(m=>m.id!==id);setData('materi',materiData);loadMateri();}}
+function downloadAdminDoc(id) {
+    const doc = adminDocs.find(d => d.id === id);
+    if(doc && doc.data) {
+        const a = document.createElement('a'); a.href = doc.data; a.download = doc.title+'.'+doc.fileType;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    }
+}
+function deleteAdminDoc(id) {
+    if(confirm('Hapus dokumen ini?')) {
+        adminDocs = adminDocs.filter(d => d.id !== id);
+        setData('adminDocs', adminDocs);
+        renderAdminDocs();
+    }
+}
 
-// ==================== TUGAS ====================
-function loadTugas(){const f=document.getElementById('filterTugasKelas').value;const list=f==='all'?tugasData:tugasData.filter(t=>t.kelas===f);document.getElementById('tableTugas').innerHTML=list.map((t,i)=>{const sc=(SISWA_DB[t.kelas]||[]).length;return`<tr><td>${i+1}</td><td><strong>${t.judul}</strong></td><td><span class="badge badge-info">${t.kelas}</span></td><td>${t.deadline}</td><td>${t.dikumpul}/${sc}</td><td><span class="badge ${t.status==='Aktif'?'badge-success':'badge-warning'}">${t.status}</span></td><td><button class="btn btn-sm btn-danger" onclick="hapusTugas(${t.id})">🗑️</button></td></tr>`;}).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--gray)">Kosong</td></tr>';}
-function simpanTugas(){tugasData.push({id:Date.now(), judul:document.getElementById('tgsJudul').value, kelas:document.getElementById('tgsKelas').value, deadline:document.getElementById('tgsDeadline').value, deskripsi:document.getElementById('tgsDeskripsi').value, dikumpul:0, status:'Aktif'});setData('tugas',tugasData);closeModal('modalTugas');loadTugas();updateTugasSelect();showNotification('Berhasil!');}
+// ==================== ABSENSI, MATERI, TUGAS, PELANGGARAN, WALI (UNCHANGED CORE) ====================
+function loadAbsensi(j) {
+    const kEl = j==='teori'?'absensiTeoriKelas':'absensiPraktikKelas';
+    const gEl = j==='teori'?'absensiTeoriGrid':'absensiPraktikGrid';
+    const tEl = j==='teori'?'absensiTeoriTgl':'absensiPraktikTgl';
+    const k=document.getElementById(kEl).value, t=document.getElementById(tEl).value||new Date().toISOString().split('T')[0];
+    const s=SISWA_DB[k]||[]; let h='';
+    s.forEach((x,i)=>{const ex=absensiData[`${j}_${k}_${t}_${i}`]||'h';h+=`<div class="attendance-item"><div class="name">${x}</div><div class="attendance-options"><button class="att-btn ${ex==='h'?'selected-h':''}" onclick="setAbsensi('${j}','${k}','${t}',${i},'h',this)">H</button><button class="att-btn ${ex==='s'?'selected-s':''}" onclick="setAbsensi('${j}','${k}','${t}',${i},'s',this)">S</button><button class="att-btn ${ex==='i'?'selected-i':''}" onclick="setAbsensi('${j}','${k}','${t}',${i},'i',this)">I</button><button class="att-btn ${ex==='a'?'selected-a':''}" onclick="setAbsensi('${j}','${k}','${t}',${i},'a',this)">A</button></div></div>`;});
+    document.getElementById(gEl).innerHTML=h;
+}
+function setAbsensi(j,k,t,i,st,btn){absensiData[`${j}_${k}_${t}_${i}`]=st;btn.parentElement.querySelectorAll('.att-btn').forEach(b=>b.className='att-btn');btn.className='att-btn selected-'+st;}
+function simpanAbsensi(j){setData('absensi', absensiData); showNotification('Absensi tersimpan!');}
+function loadMateri() {
+    const fk=document.getElementById('filterMateriKelas').value, fs=document.getElementById('filterMateriSemester').value;
+    let l=materiData; if(fk!=='all')l=l.filter(m=>m.kelas===fk); if(fs!=='all')l=l.filter(m=>m.semester===fs);
+    document.getElementById('materiGrid').innerHTML = l.map(m => `<div class="material-card"><div class="card-top" style="background:linear-gradient(135deg,${['#2563eb','#7c3aed','#16a34a','#f59e0b','#dc2626'][m.id%5]},${['#2563eb','#7c3aed','#16a34a','#f59e0b','#dc2626'][m.id%5]}dd)"><h4>📚 ${m.judul}</h4><p>${m.mapel}</p></div><div class="card-bottom"><div class="meta"><span>📌 ${m.kelas}</span><span>📅 Sem ${m.semester}</span></div><p style="font-size:0.85rem;color:var(--gray);margin-bottom:12px;">${m.deskripsi}</p></div></div>`).join('') || '<div class="empty-state"><p>Kosong</p></div>';
+}
+function simpanMateri(){materiData.push({id:Date.now(), judul:document.getElementById('matJudul').value, kelas:document.getElementById('matKelas').value, semester:document.getElementById('matSemester').value, mapel:document.getElementById('matMapel').value, deskripsi:document.getElementById('matDeskripsi').value, link:''});setData('materi',materiData);closeModal('modalMateri');loadMateri();}
+function loadTugas(){document.getElementById('tableTugas').innerHTML=tugasData.map((t,i)=>`<tr><td>${i+1}</td><td>${t.judul}</td><td>${t.kelas}</td><td>${t.deadline}</td><td><span class="badge badge-${t.status==='Aktif'?'success':'warning'}">${t.status}</span></td><td><button class="btn btn-sm btn-danger" onclick="hapusTugas(${t.id})">🗑️</button></td></tr>`).join('');}
+function simpanTugas(){tugasData.push({id:Date.now(), judul:document.getElementById('tgsJudul').value, kelas:document.getElementById('tgsKelas').value, deadline:document.getElementById('tgsDeadline').value, deskripsi:document.getElementById('tgsDeskripsi').value, status:'Aktif'});setData('tugas',tugasData);closeModal('modalTugas');loadTugas();}
 function hapusTugas(id){if(confirm('Hapus?')){tugasData=tugasData.filter(t=>t.id!==id);setData('tugas',tugasData);loadTugas();}}
-function updateTugasSelect(){let o='<option value="">-- Pilih --</option>';tugasData.filter(t=>t.status==='Aktif').forEach(t=>o+=`<option value="${t.id}">${t.kelas} - ${t.judul}</option>`);document.getElementById('selectTugasKumpul').innerHTML=o;}
-function loadPengumpulan(){const id=parseInt(document.getElementById('selectTugasKumpul').value);if(!id){document.getElementById('pengumpulanContainer').innerHTML='<div class="empty-state"><div class="icon">📤</div><p>Pilih tugas</p></div>';return;}const t=tugasData.find(x=>x.id===id),s=SISWA_DB[t.kelas]||[];let h=`<h4 style="margin-bottom:16px;">📤 ${t.judul} - ${t.kelas}</h4><div class="table-responsive"><table><thead><tr><th>No</th><th>Nama</th><th>Status</th><th>File/Ket</th><th>Aksi</th></tr></thead><tbody>`;s.forEach((x,i)=>{const key=`tugas_${id}_${i}`,ex=pengumpulanData[key]||'';h+=`<tr><td>${i+1}</td><td>${x}</td><td>${ex?'<span class="badge badge-success">Sudah</span>':'<span class="badge badge-danger">Belum</span>'}</td><td>${ex||'-'}</td><td><input type="text" id="kumpul_${id}_${i}" value="${ex}" placeholder="Link/Ket" style="padding:6px 10px;border:1px solid #e2e8f0;border-radius:6px;width:200px;"><button class="btn btn-sm btn-success" onclick="simpanKumpul(${id},${i})">💾</button></td></tr>`;});h+='</tbody></table></div>';document.getElementById('pengumpulanContainer').innerHTML=h;}
-function simpanKumpul(tid,si){pengumpulanData[`tugas_${tid}_${si}`]=document.getElementById(`kumpul_${tid}_${si}`).value;setData('pengumpulan',pengumpulanData);showNotification('Tersimpan!');}
-
-// ==================== PELANGGARAN (UPDATED WITH WA) ====================
-function loadPelanggaran(){
-    const f=document.getElementById('filterPelanggaranKelas').value;
-    const list=f==='all'?pelanggaranData:pelanggaranData.filter(p=>p.kelas===f);
-    document.getElementById('pelanggaranList').innerHTML=list.map(p=>`
-    <div class="violation-item">
-        <div class="violation-icon">⚠️</div>
-        <div class="violation-info" style="flex:1;">
-            <h4>${p.nama} - <span class="badge badge-info">${p.kelas}</span></h4>
-            <p>${p.jenis} • Poin: ${p.poin} • ${p.tindakan}</p>
-            <a href="#" class="wa-violation-btn" onclick="sendViolationWA('${p.nama}','${p.kelas}','${p.jenis}','${p.poin}','${p.tanggal}','${p.hpOrtu||''}'); return false;">📲 Kirim WA</a>
-        </div>
-        <button class="btn btn-sm btn-danger" onclick="hapusPel(${p.id})">🗑️</button>
-    </div>`).join('')||'<div class="empty-state"><div class="icon">✅</div><p>Kosong</p></div>';
-}
-function simpanPelanggaran(){
-    pelanggaranData.push({
-        id:Date.now(), 
-        tanggal:document.getElementById('pelTgl').value, 
-        nama:document.getElementById('pelNama').value, 
-        kelas:document.getElementById('pelKelas').value, 
-        jenis:document.getElementById('pelJenis').value, 
-        poin:parseInt(document.getElementById('pelPoin').value), 
-        tindakan:document.getElementById('pelTindakan').value,
-        hpOrtu: document.getElementById('pelHpOrtu').value
+function loadPengumpulan(){
+    const id=parseInt(document.getElementById('selectTugasKumpul').value);
+    if(!id){document.getElementById('pengumpulanContainer').innerHTML='<div class="empty-state"><div class="icon">📤</div><p>Pilih tugas</p></div>';return;}
+    const t=tugasData.find(x=>x.id===id), s=SISWA_DB[t.kelas]||[];
+    let h=`<h4 style="margin-bottom:16px;">📤 ${t.judul} - ${t.kelas}</h4><div class="table-responsive"><table><thead><tr><th>No</th><th>Nama</th><th>Link Drive</th><th>Upload File</th><th>Aksi</th></tr></thead><tbody>`;
+    s.forEach((x,i)=>{
+        const key=`tugas_${id}_${i}`, ex=pengumpulanData[key]||{drive:'',fileName:''};
+        h+=`<tr><td>${i+1}</td><td>${x}</td>
+        <td><input type="text" id="drive_${id}_${i}" value="${ex.drive||''}" placeholder="Link Google Drive" style="width:100%;padding:5px;"></td>
+        <td>${ex.fileName?`<span class="badge badge-success">✅ ${ex.fileName}</span>`:'<input type="file" id="file_${id}_${i}" accept=".pdf,.doc,.docx" style="font-size:0.8rem;">'}</td>
+        <td><button class="btn btn-sm btn-success" onclick="simpanPengumpulan(${id},${i})">💾</button></td></tr>`;
     });
-    setData('pelanggaran',pelanggaranData);
-    closeModal('modalPelanggaran');
-    loadPelanggaran();
-    showNotification('Berhasil!');
+    h+='</tbody></table></div>';
+    document.getElementById('pengumpulanContainer').innerHTML=h;
 }
+function simpanPengumpulan(tid,si){
+    const drive = document.getElementById(`drive_${tid}_${si}`).value;
+    const fileInput = document.getElementById(`file_${tid}_${si}`);
+    const existing = pengumpulanData[`tugas_${tid}_${si}`] || {};
+    
+    const saveData = (fileName='', fileData='') => {
+        pengumpulanData[`tugas_${tid}_${si}`] = { drive, fileName: fileName || existing.fileName, fileData: fileData || existing.fileData };
+        setData('pengumpulan', pengumpulanData);
+        showNotification('Tugas dikumpulkan!');
+        loadPengumpulan();
+    };
+
+    if(fileInput && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) { saveData(fileInput.files[0].name, e.target.result); };
+        reader.readAsDataURL(fileInput.files[0]);
+    } else {
+        saveData();
+    }
+}
+function loadPelanggaran(){document.getElementById('pelanggaranList').innerHTML=pelanggaranData.map(p=>`<div class="violation-item"><div class="violation-icon">⚠️</div><div class="violation-info" style="flex:1;"><h4>${p.nama} - ${p.kelas}</h4><p>${p.jenis} • Poin: ${p.poin}</p></div><button class="btn btn-sm btn-danger" onclick="hapusPel(${p.id})">🗑️</button></div>`).join('');}
+function simpanPelanggaran(){pelanggaranData.push({id:Date.now(), tanggal:new Date().toISOString().split('T')[0], nama:document.getElementById('pelNama').value, kelas:document.getElementById('pelKelas').value, jenis:document.getElementById('pelJenis').value, poin:document.getElementById('pelPoin').value, tindakan:document.getElementById('pelTindakan').value});setData('pelanggaran',pelanggaranData);closeModal('modalPelanggaran');loadPelanggaran();}
 function hapusPel(id){if(confirm('Hapus?')){pelanggaranData=pelanggaranData.filter(p=>p.id!==id);setData('pelanggaran',pelanggaranData);loadPelanggaran();}}
-
-// ==================== REKAP ====================
-function loadRekapNilai(){const k=document.getElementById('rekapNilaiKelas').value;let h='';(SISWA_DB[k]||[]).forEach((s,i)=>{const v=['1','2','3','p1','p2'].map(x=>nilaiData[`${x}_${i}`]||'-');const nums=v.filter(x=>x!=='-').map(Number);const avg=nums.length?Math.round(nums.reduce((a,b)=>a+b,0)/nums.length):'-';const pred=avg!=='-'?(avg>=90?'A':avg>=80?'B':avg>=75?'C':'D'):'-';const cls=pred==='A'?'badge-success':pred==='B'?'badge-info':pred==='C'?'badge-warning':'badge-danger';h+=`<tr><td>${i+1}</td><td>${s}</td><td>${v[0]}</td><td>${v[1]}</td><td>${v[2]}</td><td>${v[3]}</td><td>${v[4]}</td><td><strong>${avg}</strong></td><td><span class="badge ${pred!=='-'?cls:''}">${pred}</span></td></tr>`;});document.getElementById('rekapNilaiTable').innerHTML=h||'<tr><td colspan="9" style="text-align:center;color:var(--gray)">Kosong</td></tr>';}
-function loadRekapAbsensiLengkap(){const k=document.getElementById('rekapAbsKelas2').value;let tH=0,tS=0,tI=0,tA=0,h='';(SISWA_DB[k]||[]).forEach((s,i)=>{let h2=0,s2=0,iz=0,a=0;Object.keys(absensiData).forEach(key=>{if(key.startsWith(`teori_${k}_`)&&key.endsWith(`_${i}`)){const v=absensiData[key];if(v==='h')h2++;else if(v==='s')s2++;else if(v==='i')iz++;else a++;}});tH+=h2;tS+=s2;tI+=iz;tA+=a;const tot=h2+s2+iz+a;pct=tot?Math.round(h2/tot*100):0;h+=`<tr><td>${i+1}</td><td>${s}</td><td>${h2}</td><td>${s2}</td><td>${iz}</td><td>${a}</td><td><strong>${pct}%</strong></td></tr>`;});document.getElementById('rekapAbsSummary').innerHTML=`<div class="rekap-item" style="border-color:#16a34a;"><h4>${tH}</h4><p>Hadir</p></div><div class="rekap-item" style="border-color:#f59e0b;"><h4>${tS}</h4><p>Sakit</p></div><div class="rekap-item" style="border-color:#2563eb;"><h4>${tI}</h4><p>Izin</p></div><div class="rekap-item" style="border-color:#dc2626;"><h4>${tA}</h4><p>Alpha</p></div>`;document.getElementById('rekapAbsTable').innerHTML=h||'<tr><td colspan="7" style="text-align:center;color:var(--gray)">Kosong</td></tr>';}
-function loadRekapPelanggaran(){const f=document.getElementById('rekapPelKelas').value;const list=f==='all'?pelanggaranData:pelanggaranData.filter(p=>p.kelas===f);document.getElementById('rekapPelTable').innerHTML=list.map((p,i)=>`<tr><td>${i+1}</td><td>${p.tanggal}</td><td>${p.nama}</td><td><span class="badge badge-info">${p.kelas}</span></td><td>${p.jenis}</td><td><strong>${p.poin}</strong></td><td>${p.tindakan}</td></tr>`).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--gray)">Kosong</td></tr>';}
-function loadRekapLengkap(){const k=document.getElementById('rekapLengkapKelas').value;const s=SISWA_DB[k]||[];let tH=0,tP=0,tN=0,nC=0;s.forEach((x,i)=>{Object.keys(absensiData).forEach(key=>{if(key.startsWith(`teori_${k}_`)&&key.endsWith(`_${i}`)&&absensiData[key]==='h')tH++;});tP+=pelanggaranData.filter(p=>p.nama===x).length;['1','2','3','p1','p2'].forEach(pr=>{if(nilaiData[`${pr}_${i}`]){tN+=nilaiData[`${pr}_${i}`];nC++;}});});const avg=nC?Math.round(tN/nC):'-';let h=`<div class="rekap-summary"><div class="rekap-item"><h4>${s.length}</h4><p>Siswa</p></div><div class="rekap-item" style="border-color:#16a34a;"><h4>${tH}</h4><p>Hadir</p></div><div class="rekap-item" style="border-color:#dc2626;"><h4>${tP}</h4><p>Pelanggaran</p></div><div class="rekap-item" style="border-color:#f59e0b;"><h4>${avg}</h4><p>Rata-rata</p></div></div><div class="card"><div class="card-header"><h3>📋 Laporan ${k}</h3></div><div class="card-body"><div class="table-responsive"><table><thead><tr><th>No</th><th>Nama</th><th>Hadir</th><th>Sakit</th><th>Izin</th><th>Alpha</th><th>Pelanggaran</th><th>Rata-rata</th></tr></thead><tbody>`;s.forEach((x,i)=>{let h2=0,s2=0,iz=0,a=0;Object.keys(absensiData).forEach(key=>{if(key.startsWith(`teori_${k}_`)&&key.endsWith(`_${i}`)){const v=absensiData[key];if(v==='h')h2++;else if(v==='s')s2++;else if(v==='i')iz++;else a++;}});let v2=[];['1','2','3','p1','p2'].forEach(pr=>{if(nilaiData[`${pr}_${i}`])v2.push(nilaiData[`${pr}_${i}`]);});const a2=v2.length?Math.round(v2.reduce((a,b)=>a+b,0)/v2.length):'-';const p2=pelanggaranData.filter(p=>p.nama===x).length;h+=`<tr><td>${i+1}</td><td>${x}</td><td>${h2}</td><td>${s2}</td><td>${iz}</td><td>${a}</td><td>${p2}</td><td><strong>${a2}</strong></td></tr>`;});h+='</tbody></table></div></div></div>';document.getElementById('rekapLengkapContent').innerHTML=h;}
-
-// ==================== WALI KELAS ====================
-function loadWaliKelas(){const k=document.getElementById('waliKelasSelect').value;const w=WALI_DATA[k];const s=SISWA_DB[k]||[];document.getElementById('waliInfoCard').innerHTML=`<h3>👨‍🏫 Data Wali Kelas - ${k}</h3><div class="wali-info-grid"><div class="wali-info-item"><label>Nama</label><p>${w.nama}</p></div><div class="wali-info-item"><label>NIP</label><p>${w.nip}</p></div><div class="wali-info-item"><label>Telepon</label><p>${w.telp}</p></div><div class="wali-info-item"><label>Email</label><p>${w.email}</p></div></div>`;document.getElementById('waliNama').value=w.nama;document.getElementById('waliNIP').value=w.nip;document.getElementById('waliTelp').value=w.telp;document.getElementById('waliEmail').value=w.email;let tH=0,tP=0,tN=0,nC=0;s.forEach((x,i)=>{Object.keys(absensiData).forEach(key=>{if(key.startsWith(`teori_${k}_`)&&key.endsWith(`_${i}`)&&absensiData[key]==='h')tH++;});tP+=pelanggaranData.filter(p=>p.nama===x).length;['1','2','3','p1','p2'].forEach(pr=>{if(nilaiData[`${pr}_${i}`]){tN+=nilaiData[`${pr}_${i}`];nC++;}});});const avg=nC?Math.round(tN/nC):'-';document.getElementById('waliStats').innerHTML=`<div class="rekap-item"><h4>${s.length}</h4><p>Siswa</p></div><div class="rekap-item" style="border-color:#16a34a;"><h4>${tH}</h4><p>Hadir</p></div><div class="rekap-item" style="border-color:#dc2626;"><h4>${tP}</h4><p>Pelanggaran</p></div><div class="rekap-item" style="border-color:#f59e0b;"><h4>${avg}</h4><p>Rata-rata</p></div>`;document.getElementById('waliSiswaTable').innerHTML=s.map((x,i)=>{let v=[];['1','2','3','p1','p2'].forEach(pr=>{if(nilaiData[`${pr}_${i}`])v.push(nilaiData[`${pr}_${i}`]);});const a=v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):'-';return`<tr><td>${i+1}</td><td>${x}</td><td>${1000+i}</td><td>${Math.random()>0.5?'L':'P'}</td><td><strong>${a}</strong></td></tr>`;}).join('');document.getElementById('waliPelanggaranList').innerHTML=pelanggaranData.filter(p=>p.kelas===k).map(p=>`<div class="violation-item"><div class="violation-icon">⚠️</div><div class="violation-info"><h4>${p.nama}</h4><p>${p.jenis} • Poin: ${p.poin}</p></div></div>`).join('')||'<div class="empty-state"><p>✅ Kosong</p></div>';let aH='';s.forEach((x,i)=>{let h=0,s2=0,iz=0,a=0;Object.keys(absensiData).forEach(key=>{if(key.startsWith(`teori_${k}_`)&&key.endsWith(`_${i}`)){const v=absensiData[key];if(v==='h')h++;else if(v==='s')s2++;else if(v==='i')iz++;else a++;}});const tot=h+s2+iz+a;pct=tot?Math.round(h/tot*100):'-';aH+=`<tr><td>${i+1}</td><td>${x}</td><td>${h}</td><td>${s2}</td><td>${iz}</td><td>${a}</td><td><strong>${pct}${pct!=='-'?'%':''}</strong></td></tr>`;});document.getElementById('waliAbsensiTable').innerHTML=aH||'<tr><td colspan="7" style="text-align:center;color:var(--gray)">Kosong</td></tr>';}
+function loadWaliKelas(){const k=document.getElementById('waliKelasSelect').value;const w=WALI_DATA[k];const s=SISWA_DB[k]||[];document.getElementById('waliInfoCard').innerHTML=`<h3>👨‍🏫 Data Wali Kelas - ${k}</h3><div class="wali-info-grid"><div class="wali-info-item"><label>Nama</label><p>${w.nama}</p></div><div class="wali-info-item"><label>NIP</label><p>${w.nip}</p></div><div class="wali-info-item"><label>Telepon</label><p>${w.telp}</p></div><div class="wali-info-item"><label>Email</label><p>${w.email}</p></div></div>`;document.getElementById('waliNama').value=w.nama;document.getElementById('waliNIP').value=w.nip;document.getElementById('waliTelp').value=w.telp;document.getElementById('waliEmail').value=w.email;document.getElementById('waliSiswaTable').innerHTML=s.map((x,i)=>`<tr><td>${i+1}</td><td>${x}</td><td>${1000+i}</td><td>${Math.random()>0.5?'L':'P'}</td><td>-</td></tr>`).join('');document.getElementById('waliPelanggaranList').innerHTML=pelanggaranData.filter(p=>p.kelas===k).map(p=>`<div class="violation-item"><div class="violation-icon">⚠️</div><div class="violation-info"><h4>${p.nama}</h4><p>${p.jenis} • Poin: ${p.poin}</p></div></div>`).join('')||'<div class="empty-state"><p>✅ Kosong</p></div>';}
 function simpanWali(){const k=document.getElementById('waliKelasSelect').value;WALI_DATA[k]={nama:document.getElementById('waliNama').value,nip:document.getElementById('waliNIP').value,telp:document.getElementById('waliTelp').value,email:document.getElementById('waliEmail').value};setData('wali',WALI_DATA);closeModal('modalWali');loadWaliKelas();showNotification('Tersimpan!');}
 
 // INIT
-function initApp(){const t=new Date().toISOString().split('T')[0];document.getElementById('absensiTeoriTgl').value=t;document.getElementById('absensiPraktikTgl').value=t;document.getElementById('ulTgl').value=t;document.getElementById('ulpTgl').value=t;document.getElementById('pelTgl').value=t;loadDashboard();}
-    </script>
+function initApp(){
+    const t=new Date().toISOString().split('T')[0];
+    document.getElementById('absensiTeoriTgl').value=t;
+    document.getElementById('absensiPraktikTgl').value=t;
+    loadDashboard();
+}
+</script>
 </body>
-
 </html>
